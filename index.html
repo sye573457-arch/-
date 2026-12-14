@@ -108,11 +108,11 @@
     color:var(--accent);font-weight:700;margin:0 0 12px;
   }
   .eyebrow.on-dark{color:var(--on-dark);text-shadow:0 1px 12px rgba(0,0,0,.5)}
-  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance;word-break:keep-all}
   h1{font-size:clamp(30px,7.4vw,56px);line-height:1.2}
   h2{font-size:clamp(23px,4.6vw,36px);line-height:1.32}
   h3{font-size:clamp(17px,2.6vw,20px);line-height:1.4}
-  .lead{font-size:clamp(14.5px,2.1vw,17px);color:var(--ink-2);margin:14px 0 0}
+  .lead{font-size:clamp(14.5px,2.1vw,17px);color:var(--ink-2);margin:14px 0 0;word-break:keep-all}
   .rule{width:44px;height:2px;background:var(--accent);border:0;margin:18px 0 0}
   .rule.center{margin:18px auto 0}
   section{padding:clamp(46px,8vw,76px) 0;position:relative}
@@ -199,13 +199,29 @@
   .video-frame{
     position:relative;border-radius:var(--radius);overflow:hidden;background:var(--video-bg);
     box-shadow:var(--shadow);border:1px solid rgba(var(--dark-rgb),.1);
+    /* 세로(9:16) 상담사 영상 — 화면 폭 전체가 아니라 가운데 한 칸으로 */
+    width:100%;max-width:430px;margin:0 auto;
   }
-  .video-frame video{width:100%;aspect-ratio:16/9;background:var(--video-bg);object-fit:cover}
+  .video-frame video{width:100%;aspect-ratio:9/16;background:var(--video-bg);object-fit:cover;display:block}
   .video-cap{
     display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;
     margin-top:14px;font-size:12.5px;color:var(--ink-3);
   }
   .video-cap b{color:var(--dark)}
+  /* 데스크: 세로 영상은 오른쪽, 제목·설명은 왼쪽 2단 */
+  @media (min-width:900px){
+    #video .wrap{
+      display:grid;grid-template-columns:minmax(0,1fr) 430px;
+      column-gap:clamp(28px,5vw,64px);align-items:center;
+    }
+    #video .sec-head{grid-column:1;grid-row:1;align-self:end;margin-bottom:0;max-width:560px}
+    #video .video-frame{grid-column:2;grid-row:1 / span 2;justify-self:center}
+    #video .video-cap{
+      grid-column:1;grid-row:2;align-self:start;
+      flex-direction:column;align-items:flex-start;justify-content:flex-start;
+      gap:8px;margin-top:20px;
+    }
+  }
 
   /* ---------- 일상 4 ---------- */
   .life{display:grid;gap:14px;grid-template-columns:1fr}
@@ -724,7 +740,7 @@ textarea.flash{animation:flash 1.1s ease}
     <div class="sec-head">
       <p class="eyebrow">Video Guide</p>
       <h2>여수 중흥S-클래스 우미린 핵심 안내</h2>
-      <p class="lead">분양 조건부터 단지 규모까지, 24초로 먼저 확인하세요.</p>
+      <p class="lead">분양 조건부터 단지 규모까지, 손영은 실장이 29초 영상으로 직접 안내합니다.</p>
     </div>
     <div class="video-frame">
       <video controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg" src="promo.mp4">
