@@ -794,19 +794,106 @@ textarea.flash{animation:flash 1.1s ease}
   </div>
 </section>
 
-<!-- ================= 💰 중도금 무이자 계산기 ================= -->
-<section class="lnx-sec" id="loan">
+<!-- ================= 예약 폼 ================= -->
+<section id="reserve" class="reserve">
   <div class="wrap">
-    <div class="lnx-card" data-loan-open role="button" tabindex="0" aria-label="중도금 전액 무이자 혜택 · 잔금 대출 계산기 열기">
-      <div class="lnx-copy">
-        <span class="lnx-badge">💰 중도금 전액 무이자 혜택 · 잔금 대출 계산기</span>
-        <h2 class="lnx-title">일반 이자후불제 대비<br><em>최대 1,731만 원</em> 절감</h2>
-        <p class="lnx-sub">분양가·중도금 비율·금리만 넣으면 <b>내 자금 조건</b> 그대로 계산됩니다.<br>입주 때 잔금 대출 월 상환액까지 한 화면에 확인하세요.</p>
-        <span class="lnx-cta"><span aria-hidden="true">💰</span> 내 자금 조건 직접 확인하기 <small>30초</small></span>
+    <div class="gift">
+      <figure class="gift-photo">
+        <img src="daiso-gift.jpg" alt="방문 예약 후 상담 완료 시 다이소 1만 원 모바일 상품권 증정 안내">
+      </figure>
+      <div class="gift-copy">
+        <p class="gift-eyebrow">Visit Benefit</p>
+        <h3>방문 예약 후 <em>상담 완료</em> 시<br>다이소 <b>1만 원</b> 모바일 상품권 증정</h3>
+        <p>모델하우스에서 ‘손영은 실장’ 지명 상담을 완료하시면 다이소 모바일 상품권(1만 원)을 드립니다.</p>
+        <span class="gift-badge">방문 예약 → 상담 완료 → 상품권 증정</span>
       </div>
-      <div class="lnx-art" aria-hidden="true"></div>
     </div>
-    <p class="lnx-foot">84㎡ 4.5억 · 중도금 60% · 잔여 30개월 · 시중금리 4.5% 기준 <b>1,731만 원</b> 절감 예시입니다. 동·호별 분양가는 상담으로 확인하세요.</p>
+
+    <div class="sec-head center">
+      <p class="eyebrow">Reservation</p>
+      <h2>모델하우스 방문예약 · 관심고객 등록</h2>
+      <p class="lead">성함과 연락처, 방문 희망일만 남겨 주시면 손영은 실장이 바로 연락드립니다. 30초면 충분합니다.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-top">
+        <div class="who">담당 지정</div>
+        <h3>‘손영은 실장’ 지명 방문예약</h3>
+        <p>모델하우스 데스크에서 ‘손영은 실장’을 말씀하시면 우선 상담과 방문 사은품을 드립니다. 다른 곳에서 예약하시면 담당자가 달라질 수 있습니다.</p>
+      </div>
+
+      <p class="saved-note" id="savedNote" hidden>지난 신청 내역이 저장되어 있습니다. 내용을 확인한 뒤 다시 접수하시면 새 예약으로 등록됩니다.</p>
+
+      <form class="form-body" id="resForm" novalidate>
+        <div class="grid2">
+          <div class="field">
+            <label for="fName">성함 <span class="req">*</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="예) 홍길동" enterkeyhint="next">
+            <p class="err" id="eName"></p>
+          </div>
+          <div class="field">
+            <label for="fPhone">연락처 <span class="req">*</span></label>
+            <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" enterkeyhint="next">
+            <p class="err" id="ePhone"></p>
+          </div>
+          <div class="field">
+            <label for="fDate">방문 희망일 <span class="req">*</span></label>
+            <input id="fDate" name="date" type="date">
+            <p class="err" id="eDate"></p>
+          </div>
+          <div class="field">
+            <label for="fType">관심 평형</label>
+            <select id="fType" name="type">
+              <option value="">선택 안 함</option>
+              <option value="84㎡">84㎡ (국민평형)</option>
+              <option value="109㎡">109㎡ (중대형)</option>
+              <option value="135㎡">135㎡ (프리미엄)</option>
+              <option value="미정 · 상담 후 결정">미정 · 상담 후 결정</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="fMemo">문의사항</label>
+            <textarea id="fMemo" name="memo" placeholder="예) 토요일 오후 방문 희망, 84㎡ 고층 위주로 보고 싶습니다"></textarea>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn btn-navy">방문예약 신청하기</button>
+
+          <a class="btn btn-line" href="sms:01075347277">문자로 문의하기</a>
+
+
+          <span class="mini">신청하시면 문자 앱이 열립니다. 내용을 확인하고 <b>보내기</b>만 눌러 주세요.</span>
+
+        </div>
+      </form>
+
+      <div class="done" id="donePanel" role="status" aria-live="polite">
+        <div class="tick">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+        </div>
+        <h3 id="doneTitle">손영은 실장 지명 방문예약</h3>
+        <p class="who-line">담당 : 손영은 실장 010-7534-7277<br>견본주택 : 여수시 웅천동 1807-3</p>
+        <dl id="doneList">
+          <dt>성함</dt><dd id="dName">—</dd>
+          <dt>연락처</dt><dd id="dPhone">—</dd>
+          <dt>방문 희망일</dt><dd id="dDate">—</dd>
+          <dt>관심 평형</dt><dd id="dType">—</dd>
+          <dt>문의사항</dt><dd id="dMemo">—</dd>
+        </dl>
+
+        <p class="done-note">📩 아래 <b>‘문자로 예약 내용 바로 보내기’</b>를 누른 뒤 문자 앱에서 <b>보내기</b>만 눌러 주세요. 문자가 도착하면 예약이 접수됩니다.</p>
+        <div class="btns big">
+          <a class="btn btn-gold btn-lg" id="smsBtn" href="sms:01075347277">📩 문자로 예약 내용 바로 보내기</a>
+          <a class="btn btn-line btn-lg" href="tel:01075347277">📞 전화 바로 걸기</a>
+        </div>
+
+        <p class="note" style="margin-top:14px">방문하실 때 데스크에서 ‘손영은 실장’ 이름만 말씀해 주세요. 확인 후 우선 상담으로 안내해 드리고 방문 사은품을 드립니다.</p>
+        <button type="button" class="again" id="againBtn">내용 수정해서 다시 신청하기</button>
+      </div>
+    </div>
+
+    <p class="note" style="text-align:center">※ 운영 시간은 방문 전 전화로 확인해 주세요. 상담을 원하시는 날짜가 선택지에 없으면 문의사항에 원하시는 날짜를 적어 주세요.</p>
   </div>
 </section>
 
@@ -853,7 +940,7 @@ textarea.flash{animation:flash 1.1s ease}
     <div class="sec-head">
       <p class="eyebrow">Household Type</p>
       <h2>총 1,679세대<br>내게 맞는 평형 고르기</h2>
-      <p class="lead">관심 평형을 누르면 아래 방문예약의 ‘관심 평형’에 바로 입력됩니다.</p>
+      <p class="lead">관심 평형을 누르면 위 방문예약의 ‘관심 평형’에 바로 입력됩니다.</p>
     </div>
 
     <div class="blocks">
@@ -1023,7 +1110,7 @@ textarea.flash{animation:flash 1.1s ease}
       <div class="step">
         <div class="n">STEP 01</div>
         <h3>예약 신청</h3>
-        <p>아래 방문예약 폼에 성함·연락처·방문 희망일을 남겨 주세요.</p>
+        <p>위 방문예약 폼에 성함·연락처·방문 희망일을 남겨 주세요.</p>
       </div>
       <div class="step">
         <div class="n">STEP 02</div>
@@ -1036,109 +1123,6 @@ textarea.flash{animation:flash 1.1s ease}
         <p>견본주택에서 동·호·타입과 혜택을 직접 확인하세요.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= 예약 폼 ================= -->
-<section id="reserve" class="reserve">
-  <div class="wrap">
-    <div class="sec-head center">
-      <p class="eyebrow">Reservation</p>
-      <h2>모델하우스 방문예약 · 관심고객 등록</h2>
-      <p class="lead">아래 내용을 남겨 주시면 손영은 실장이 바로 연락드립니다. 30초면 충분합니다.</p>
-    </div>
-
-    <div class="gift">
-      <figure class="gift-photo">
-        <img src="daiso-gift.jpg" alt="방문 예약 후 상담 완료 시 다이소 1만 원 모바일 상품권 증정 안내">
-      </figure>
-      <div class="gift-copy">
-        <p class="gift-eyebrow">Visit Benefit</p>
-        <h3>방문 예약 후 <em>상담 완료</em> 시<br>다이소 <b>1만 원</b> 모바일 상품권 증정</h3>
-        <p>모델하우스에서 ‘손영은 실장’ 지명 상담을 완료하시면 다이소 모바일 상품권(1만 원)을 드립니다.</p>
-        <span class="gift-badge">방문 예약 → 상담 완료 → 상품권 증정</span>
-      </div>
-    </div>
-
-    <div class="form-card">
-      <div class="form-top">
-        <div class="who">담당 지정</div>
-        <h3>‘손영은 실장’ 지명 방문예약</h3>
-        <p>모델하우스 데스크에서 ‘손영은 실장’을 말씀하시면 우선 상담과 방문 사은품을 드립니다. 다른 곳에서 예약하시면 담당자가 달라질 수 있습니다.</p>
-      </div>
-
-      <p class="saved-note" id="savedNote" hidden>지난 신청 내역이 저장되어 있습니다. 내용을 확인한 뒤 다시 접수하시면 새 예약으로 등록됩니다.</p>
-
-      <form class="form-body" id="resForm" novalidate>
-        <div class="grid2">
-          <div class="field">
-            <label for="fName">성함 <span class="req">*</span></label>
-            <input id="fName" name="name" type="text" autocomplete="name" placeholder="예) 홍길동" enterkeyhint="next">
-            <p class="err" id="eName"></p>
-          </div>
-          <div class="field">
-            <label for="fPhone">연락처 <span class="req">*</span></label>
-            <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" enterkeyhint="next">
-            <p class="err" id="ePhone"></p>
-          </div>
-          <div class="field">
-            <label for="fDate">방문 희망일 <span class="req">*</span></label>
-            <input id="fDate" name="date" type="date">
-            <p class="err" id="eDate"></p>
-          </div>
-          <div class="field">
-            <label for="fType">관심 평형</label>
-            <select id="fType" name="type">
-              <option value="">선택 안 함</option>
-              <option value="84㎡">84㎡ (국민평형)</option>
-              <option value="109㎡">109㎡ (중대형)</option>
-              <option value="135㎡">135㎡ (프리미엄)</option>
-              <option value="미정 · 상담 후 결정">미정 · 상담 후 결정</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="fMemo">문의사항</label>
-            <textarea id="fMemo" name="memo" placeholder="예) 토요일 오후 방문 희망, 84㎡ 고층 위주로 보고 싶습니다"></textarea>
-          </div>
-        </div>
-
-        <div class="form-foot">
-          <button type="submit" class="btn btn-navy">방문예약 신청하기</button>
-
-          <a class="btn btn-line" href="sms:01075347277">문자로 문의하기</a>
-
-
-          <span class="mini">신청하시면 문자 앱이 열립니다. 내용을 확인하고 <b>보내기</b>만 눌러 주세요.</span>
-
-        </div>
-      </form>
-
-      <div class="done" id="donePanel" role="status" aria-live="polite">
-        <div class="tick">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
-        </div>
-        <h3 id="doneTitle">손영은 실장 지명 방문예약</h3>
-        <p class="who-line">담당 : 손영은 실장 010-7534-7277<br>견본주택 : 여수시 웅천동 1807-3</p>
-        <dl id="doneList">
-          <dt>성함</dt><dd id="dName">—</dd>
-          <dt>연락처</dt><dd id="dPhone">—</dd>
-          <dt>방문 희망일</dt><dd id="dDate">—</dd>
-          <dt>관심 평형</dt><dd id="dType">—</dd>
-          <dt>문의사항</dt><dd id="dMemo">—</dd>
-        </dl>
-
-        <p class="done-note">📩 아래 <b>‘문자로 예약 내용 바로 보내기’</b>를 누른 뒤 문자 앱에서 <b>보내기</b>만 눌러 주세요. 문자가 도착하면 예약이 접수됩니다.</p>
-        <div class="btns big">
-          <a class="btn btn-gold btn-lg" id="smsBtn" href="sms:01075347277">📩 문자로 예약 내용 바로 보내기</a>
-          <a class="btn btn-line btn-lg" href="tel:01075347277">📞 전화 바로 걸기</a>
-        </div>
-
-        <p class="note" style="margin-top:14px">방문하실 때 데스크에서 ‘손영은 실장’ 이름만 말씀해 주세요. 확인 후 우선 상담으로 안내해 드리고 방문 사은품을 드립니다.</p>
-        <button type="button" class="again" id="againBtn">내용 수정해서 다시 신청하기</button>
-      </div>
-    </div>
-
-    <p class="note" style="text-align:center">※ 운영 시간은 방문 전 전화로 확인해 주세요. 상담을 원하시는 날짜가 선택지에 없으면 문의사항에 원하시는 날짜를 적어 주세요.</p>
   </div>
 </section>
 
