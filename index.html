@@ -2009,7 +2009,7 @@ var SOJE_TO = "01075347277";
     var body = buildSms(fName.value.trim(), fPhone.value, fDate.value, fTime.value, fType.value, fMemo.value.trim());
     $("dPreview").textContent = body;
     var smsLink = "sms:" + SOJE_TO + "?body=" + encodeURIComponent(body);
-    var smsBtn = $("smsBtn");
+    var smsBtn = $("smsBtn"), telBtn = $("telBtn");
     if (smsBtn) smsBtn.setAttribute("href", smsLink);
 
     form.style.display = "none";
@@ -2017,8 +2017,8 @@ var SOJE_TO = "01075347277";
     done.scrollIntoView({ behavior: "smooth", block: "center" });
 
     if (MINIAPP){
-      if (smsBtn) smsBtn.hidden = true;
-      try { window.location.href = "tel:01075347277"; } catch(e){}
+      if (smsBtn) smsBtn.hidden = true;   /* 미니앱은 sms: 대신 전화 버튼으로 */
+      if (telBtn) telBtn.className = "btn btn-rose";
     } else {
       try { window.location.href = smsLink; } catch(e){}
     }
