@@ -2407,6 +2407,7 @@ function doPost(e){
   function openAdmin(){
     adminOv.hidden = false;
     document.documentElement.classList.add("adm-lock");
+    showTab("inbox");
     fillSiteForm(); renderInbox();
     if (cfg.appsUrl) fetchRemote(function(){ renderInbox(); });
     try { adminOv.scrollTop = 0; } catch(e){}
