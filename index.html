@@ -800,7 +800,7 @@ html.adm-lock,html.adm-lock body{overflow:hidden}
 .bd-team{border:1px solid #CFE0D5;border-radius:8px;background:var(--mint);padding:2px 7px;font-size:11.5px;font-weight:800;color:var(--emerald);line-height:1.45;white-space:nowrap}
 .bd-st{border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:900;border:1.5px solid;line-height:1.45;white-space:nowrap;background:#FBF1DE;color:#7A5A1E;border-color:#D9B676}
 .bd-st.jeong{background:var(--emerald);color:#fff;border-color:var(--emerald)}
-.bd-iconbtn{margin-left:auto;border:1px solid var(--line);background:var(--cream);border-radius:9px;min-width:40px;min-height:40px;font-size:14px;line-height:1;color:var(--ink-2);cursor:pointer;padding:0}
+.bd-iconbtn{border:1px solid var(--line);background:var(--cream);border-radius:9px;min-width:44px;min-height:44px;font-size:14px;line-height:1;color:var(--ink-2);cursor:pointer;padding:0}
 .bd-date{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;background:var(--cream);padding:2px 8px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5}
 .bd-prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.8px;font-weight:800;color:var(--rose-deep);line-height:1.5;word-break:keep-all}
 .bd-ptx{word-break:keep-all;overflow-wrap:anywhere}
@@ -810,9 +810,10 @@ html.adm-lock,html.adm-lock body{overflow:hidden}
 .bd-prow small{font-size:11.5px;font-weight:700;color:var(--ink-3)}
 .bd-memo{font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.5;word-break:keep-all}
 .bd-card-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bd-gap{flex:1 1 auto}
 .bd-pbtn{border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-family:inherit;font-size:12.8px;font-weight:900;color:#33240E;background:linear-gradient(135deg,#E2C588,#CFA866 55%,#BC9150);box-shadow:0 8px 18px -12px rgba(130,95,40,.9);cursor:pointer;line-height:1.25}
 .bd-pbtn:active{transform:translateY(1px)}
-.bd-del{margin-left:auto;border:1px solid #E6C2BC;border-radius:9px;background:#fff;color:var(--danger);font-family:inherit;font-size:11.5px;font-weight:800;min-height:40px;padding:6px 10px;cursor:pointer;line-height:1.25}
+.bd-del{border:1px solid #E6C2BC;border-radius:9px;background:#fff;color:var(--danger);font-family:inherit;font-size:11.5px;font-weight:800;min-height:44px;padding:6px 10px;cursor:pointer;line-height:1.25}
 .bd-pedit{border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:8px;grid-template-columns:1fr 1fr}
 @media(max-width:420px){.bd-pedit{grid-template-columns:1fr}}
 .bd-pedit .adm-field{margin-top:0}
@@ -3048,12 +3049,13 @@ function doPost(e){
       '</div>';
     }
     return '<article class="bd-card" data-id="' + esc(e.id) + '">' +
-      '<div class="bd-card-top"><b class="bd-unit">' + esc(unitLabel(e)) + '</b>' + type + team + '<span class="bd-st' + stCls + '">' + esc(e.status) + '</span>' +
-        '<button type="button" class="bd-iconbtn" data-act="edit" aria-label="' + esc(unitLabel(e)) + ' 세대 정보 수정">✏️</button></div>' +
+      '<div class="bd-card-top"><b class="bd-unit">' + esc(unitLabel(e)) + '</b>' + type + team + '<span class="bd-st' + stCls + '">' + esc(e.status) + '</span></div>' +
       '<div class="bd-date">📅 ' + esc(e.contractDate) + '</div>' +
       '<div class="bd-prow">' + floorChip + pTxt + '</div>' +
       memo +
       '<div class="bd-card-btns"><button type="button" class="bd-pbtn" data-act="p">+ 희망 P 입력</button>' +
+        '<span class="bd-gap"></span>' +
+        '<button type="button" class="bd-iconbtn" data-act="edit" aria-label="' + esc(unitLabel(e)) + ' 세대 정보 수정">✏️</button>' +
         '<button type="button" class="bd-del" data-act="del">' + (bdState.armedDel === e.id ? "한 번 더 누르면 삭제" : "🗑 삭제") + '</button></div>' +
       pedit +
       '</article>';
