@@ -645,6 +645,113 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
 .ln-fcall{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:10px 13px;border-radius:12px;background:var(--emerald);color:#fff;text-decoration:none;font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
 .ln-fcall small{font-size:9.8px;font-weight:800;opacity:.85;letter-spacing:0}
 @media(max-width:360px){.ln-hero-v{font-size:33px}.ln-hero-v b{font-size:35px}.ln-cmp{grid-template-columns:1fr}}
+
+/* ══════════ 상단 한줄 공지 배너 (관리자 모드에서 켜고 문구 수정 · 사주 맞춤 코랄/그린) ══════════ */
+.notice-bar{background:linear-gradient(100deg,#1B4332 0%,#2D5A3F 55%,#9C5147 100%);color:#FFF6EA;border-bottom:1px solid rgba(197,139,118,.55)}
+.notice-bar[hidden]{display:none!important}
+.notice-bar .wrap{display:flex;align-items:center;gap:9px;min-height:46px;padding-top:8px;padding-bottom:8px}
+.notice-bar .nb-ico{flex:0 0 auto;font-size:15px;line-height:1}
+.notice-bar .nb-tx{flex:1;min-width:0;margin:0;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.notice-bar .nb-k{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:999px;background:#D98A6C;color:#fff;font-size:10.5px;font-weight:900;vertical-align:1px}
+
+/* ══════════ ⚙️ SOJE 관리자 모드 (3번 터치 진입 · 평소에는 완전히 숨김) ══════════ */
+html.survey-off [data-survey-open]{display:none!important}
+html.adm-lock,html.adm-lock body{overflow:hidden}
+#sojeBrand,#sojeFootWho{-webkit-tap-highlight-color:transparent}
+.adm-ov{position:fixed;inset:0;z-index:10090;background:var(--cream);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:var(--ink)}
+.adm-ov[hidden]{display:none!important}
+.adm-wrap{width:100%;min-height:100%;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.adm-top{position:sticky;top:0;z-index:6;background:radial-gradient(420px 160px at 100% 0%,rgba(217,138,108,.32),transparent 70%),linear-gradient(145deg,#163023,#1B4332 60%,#2D5A3F);color:#fff;border-bottom:2px solid var(--rose-gold);padding:11px 14px}
+.adm-top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.adm-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.adm-brand>span{font-size:20px;line-height:1}
+.adm-brand b{display:block;font-family:var(--serif);font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.adm-brand small{display:block;font-size:10.5px;color:#D6E0D6;line-height:1.35}
+.adm-topbtns{display:flex;gap:6px;flex-wrap:wrap}
+.adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:inherit;font-size:12.5px;font-weight:800;border-radius:10px;padding:8px 11px;min-height:40px;line-height:1.2;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--emerald);white-space:nowrap;text-decoration:none}
+.adm-btn:active{transform:translateY(1px)}
+.adm-btn.rose{background:linear-gradient(135deg,#B5604A,#A9503C 55%,#9C5147);border-color:#8F463B;color:#fff}
+.adm-btn.dark{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.adm-btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.42);color:#fff}
+.adm-btn.danger{background:#fff;border-color:#E6C2BC;color:var(--danger)}
+.adm-btn.sm{padding:6px 9px;font-size:11.5px;min-height:36px;border-radius:9px}
+.adm-btn:disabled{opacity:.45;pointer-events:none}
+.adm-body{max-width:980px;margin:0 auto;padding:12px 12px 0}
+.adm-tabs{display:flex;gap:6px;margin-bottom:-2px}
+.adm-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:50px;padding:8px 6px;border-radius:14px 14px 0 0;border:1.5px solid var(--line);border-bottom:0;background:var(--cream-2);color:var(--ink-2);font-family:inherit;font-weight:800;font-size:13px;line-height:1.25;cursor:pointer}
+.adm-tab.on{background:var(--paper);color:var(--emerald);border-color:var(--rose-gold);box-shadow:0 -6px 16px -12px rgba(27,67,50,.45)}
+.adm-tab small{display:block;font-size:10px;font-weight:700;color:var(--ink-3)}
+.adm-pane{background:var(--paper);border:1.5px solid var(--rose-gold);border-radius:0 0 16px 16px;padding:12px;box-shadow:var(--shadow)}
+.adm-pane[hidden]{display:none!important}
+.adm-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.adm-f{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:7px 12px;min-height:42px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.adm-f.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.adm-f span{font-size:11px;opacity:.85}
+.adm-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.adm-sum>span{font-size:12px;font-weight:800;color:var(--ink-2)}
+.adm-exports{display:flex;gap:6px;flex-wrap:wrap}
+.adm-note{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:6px 0 0;word-break:keep-all}
+.adm-msg{font-size:12px;font-weight:800;color:var(--ok);margin:8px 0 0;min-height:16px;line-height:1.55;word-break:keep-all}
+.adm-msg.err{color:var(--danger)}
+.adm-cards{display:grid;gap:10px;grid-template-columns:1fr;margin-top:10px}
+@media(min-width:760px){.adm-cards{grid-template-columns:1fr 1fr}}
+.adm-card{border:1.5px solid var(--line);border-radius:14px;background:var(--cream);padding:12px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.adm-card-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adm-badge{font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;border:1px solid;white-space:nowrap}
+.adm-badge.k-survey{background:var(--mint);color:var(--emerald);border-color:#CFE0D5}
+.adm-badge.k-reserve{background:var(--rose-tint);color:var(--rose-deep);border-color:var(--rose-soft)}
+.adm-badge.k-seller{background:#F5EFE0;color:#6B5A2E;border-color:#E4D6B5}
+.adm-when{font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.adm-src{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:#fff;white-space:nowrap}
+.adm-src.remote{color:var(--emerald);border-color:#CFE0D5;background:var(--mint)}
+.adm-card-nm{font-size:15.5px;font-weight:900;color:var(--emerald);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.adm-card-nm small{font-size:12px;font-weight:800;color:var(--rose-deep)}
+.adm-phone{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adm-ph-tx{font-size:14px;font-weight:900;letter-spacing:.01em;color:var(--ink);margin-right:2px}
+.adm-contact{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:42px;padding:0 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--emerald);white-space:nowrap}
+.adm-contact.tel{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.adm-contact.sms{background:linear-gradient(135deg,#B5604A,#9C5147);border-color:#8F463B;color:#fff}
+.adm-contact:active{transform:translateY(1px)}
+.adm-detail{margin:0;padding:9px 10px;border-radius:10px;background:var(--paper);border:1px dashed var(--line);font-size:12.8px;line-height:1.65;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.adm-card-f{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+.adm-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink-2)}
+.adm-sel{font-family:inherit;font-size:13px;font-weight:800;color:var(--emerald);min-height:42px;padding:7px 30px 7px 10px;border:1.5px solid var(--line);border-radius:10px;background-color:#fff;cursor:pointer}
+.adm-sel:focus{outline:none;border-color:var(--rose-gold);box-shadow:0 0 0 3px rgba(197,139,118,.22)}
+.adm-empty{margin:16px 0 6px;text-align:center;font-size:13px;color:var(--ink-3);line-height:1.6}
+.adm-box{border:1.5px solid var(--line);border-radius:14px;background:var(--cream);padding:12px;margin-bottom:12px;min-width:0}
+.adm-h{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--emerald);margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.35}
+.adm-h small{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--ink-3)}
+.adm-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);font-size:13px;font-weight:800;color:var(--emerald);min-height:52px;cursor:pointer;line-height:1.35}
+.adm-sw small{display:block;font-size:11px;font-weight:600;color:var(--ink-3);margin-top:2px}
+.adm-sw-in{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:48px;height:28px;border-radius:99px;background:#D9D2C4;position:relative;cursor:pointer;transition:background .15s;border:0;margin:0}
+.adm-sw-in::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .15s}
+.adm-sw-in:checked{background:var(--emerald)}
+.adm-sw-in:checked::after{transform:translateX(20px)}
+.adm-sw-in:focus-visible{outline:3px solid var(--rose-gold);outline-offset:2px}
+.adm-row{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:8px}
+@media(min-width:640px){.adm-row3{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:380px){.adm-row{grid-template-columns:1fr}}
+.adm-field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--ink-2);margin-top:8px;min-width:0;line-height:1.4}
+.adm-field input,.adm-field textarea,.adm-field select{width:100%;min-width:0;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--ink);padding:10px 11px;min-height:46px;border-radius:11px;border:1.5px solid var(--line);background:#fff}
+.adm-field textarea{resize:vertical;line-height:1.55}
+.adm-field input:focus,.adm-field textarea:focus{outline:none;border-color:var(--rose-gold);box-shadow:0 0 0 3px rgba(197,139,118,.22)}
+.adm-quick{display:flex;gap:6px}
+.adm-quick .adm-btn{flex:1;min-height:46px;font-size:15px}
+.adm-savebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.adm-savebar .adm-btn{flex:1 1 180px;min-height:48px;font-size:13.5px}
+.adm-fold{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.adm-fold summary{font-size:12.5px;font-weight:800;color:var(--emerald);cursor:pointer;padding:6px 0;line-height:1.45}
+.adm-code{width:100%;max-height:280px;overflow:auto;margin:8px 0 0;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;white-space:pre;tab-size:2}
+.pin-ov{position:fixed;inset:0;z-index:10095;background:rgba(12,26,18,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:14px;overflow-y:auto}
+.pin-ov[hidden]{display:none!important}
+.pin-box{width:100%;max-width:340px;margin:16vh auto 0;background:var(--paper);border:2px solid var(--rose-gold);border-radius:18px;padding:16px;box-shadow:0 26px 60px rgba(0,0,0,.48)}
+.pin-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pin-head b{font-family:var(--serif);font-size:17px;color:var(--emerald)}
+.pin-x{border:0;background:none;font-size:17px;color:var(--ink-3);cursor:pointer;width:40px;height:40px;border-radius:50%;line-height:1}
+.pin-sub{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.pin-input{width:100%;margin-top:10px;text-align:center;letter-spacing:.45em;font-size:22px;font-weight:900;padding:11px 8px 11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--input-bg);color:var(--emerald);font-family:inherit}
+.pin-input:focus{outline:none;border-color:var(--rose-gold);box-shadow:0 0 0 3px rgba(197,139,118,.25)}
+.pin-err{min-height:18px;margin:6px 0 8px;font-size:12px;font-weight:800;color:var(--danger)}
 </style>
 </head>
 <body>
@@ -652,7 +759,7 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
 <!-- ══════════ 상단 바 ══════════ -->
 <div class="topbar">
   <div class="wrap">
-    <div class="tb-brand">
+    <div class="tb-brand" id="sojeBrand">
       <span class="tb-mark" aria-hidden="true">🌿</span>
       <span class="tb-name">SOJE</span>
       <small>중흥S-클래스 우미린 분양상담 손영은 실장</small>
@@ -677,6 +784,11 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
   </div>
 </header>
 
+<!-- ══════════ 상단 한줄 공지 배너 (관리자 모드에서 켜고 문구를 바꿉니다 · 기본 숨김) ══════════ -->
+<div id="noticeBar" class="notice-bar" hidden role="region" aria-label="공지">
+  <div class="wrap"><span class="nb-ico" aria-hidden="true">📢</span><p class="nb-tx"><span class="nb-k">공지</span><span id="noticeTx"></span></p></div>
+</div>
+
 <!-- ══════════ 첫 화면 : ① 1분 설문 ② 브리핑북 영상 ③ 핵심 타일 8 ══════════ -->
 <section class="usim" id="usim" aria-label="SOJE · 여수 소제지구 중흥S-클래스 우미린 첫 화면">
   <div class="wrap usim-stack">
@@ -686,8 +798,8 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
       <span class="bn-ico" aria-hidden="true">🎁</span>
       <span class="bn-tx">
         <b>🎁 1분 설문 이벤트</b>
-        <span>1분 설문 <strong>다이소 5,000원권</strong> · 방문상담 <strong>10,000원권</strong></span>
-        <small>선착순 30명 · 여수·순천·광양 · 1인 1회 · 소진 시 종료</small>
+        <span id="surveyBenefitLine">1분 설문 다이소 5,000원권 · 방문상담 10,000원권</span>
+        <small id="surveySeatLine">선착순 30명 · 여수·순천·광양 · 1인 1회 · 소진 시 종료</small>
       </span>
       <span class="bn-go">참여 →</span>
     </a>
@@ -847,7 +959,7 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
               <label>③ 연락처 <span>필수 · 010-XXXX-XXXX</span><input id="rsPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"></label>
             </div>
             <label class="chk"><input id="rsSellerConsent" type="checkbox"><span>[필수] 2027.5.15 전매제한 해제 전 알선·계약 불가, 비공개 내부 참고용임을 확인했습니다.</span></label>
-            <p class="rs-adm">🔒 등록 내용은 공개 화면에 올라가지 않으며, 입력값은 이 브라우저(localStorage)에만 저장되고 화면은 어떤 값도 서버로 전송하지 않습니다. 문의는 <b>손영은 실장 010-7534-7277</b> 한 분께만 연결됩니다.</p>
+            <p class="rs-adm">🔒 등록 내용은 공개 화면에 올라가지 않으며, 입력값은 이 브라우저에 저장되고 <b>손영은 실장 비공개 접수함</b>으로만 전달됩니다(공개 게시·제3자 제공 없음). 문의는 <b>손영은 실장 010-7534-7277</b> 한 분께만 연결됩니다.</p>
           </div>
 
           <!-- 문자 확인 -->
@@ -859,7 +971,7 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
               <button type="button" id="rsCopy" class="btn btn-line" disabled>📋 내용 복사</button>
             </div>
             <p id="rsLock" class="rs-lock">🔒 문자·복사 비활성 — 남은 항목: <b>동·호수 · 희망 프리미엄 P (만 원) · 연락처 · [필수] 동의 체크</b> (입력·체크하면 열립니다)</p>
-            <p class="rs-note">※ 문자는 고객님 휴대폰 문자 앱에서 발송됩니다. 입력값은 이 브라우저(localStorage)에만 저장 되고 외부 DB·공개 목록에 업로드되지 않으며, 화면은 어떤 값도 서버로 보내지 않습니다.</p>
+            <p class="rs-note">※ 문자는 고객님 휴대폰 문자 앱에서 발송됩니다. 입력값은 이 브라우저에 저장되고 손영은 실장 비공개 접수함으로만 전달되며, 공개 목록·제3자에게는 제공되지 않습니다.</p>
           </div>
 
           <!-- 시세 참고 계산기 -->
@@ -936,7 +1048,7 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
 
         <!-- 내 브라우저 기록 -->
         <div class="rs-history">
-          <div class="rs-hh"><b>🗂 내 브라우저 기록</b><span>localStorage · 이 브라우저에만 저장 · 서버 전송 없음</span></div>
+          <div class="rs-hh"><b>🗂 내 브라우저 기록</b><span>localStorage · 이 브라우저에 저장 · 공개 게시 없음</span></div>
           <div class="rs-actions">
             <button type="button" id="rsSave" class="btn btn-forest">💾 이 조건 저장</button>
             <button type="button" id="rsClear" class="btn btn-line">입력 지우기</button>
@@ -1150,7 +1262,7 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
             </div>
           </div>
 
-          <label class="chk"><input id="fAgree" type="checkbox"><span>[필수] 개인정보 수집·이용에 동의합니다. 입력한 성함·연락처는 방문예약 상담 문자를 보내는 데에만 사용되며, 이 페이지는 서버로 전송·저장하지 않습니다.</span></label>
+          <label class="chk"><input id="fAgree" type="checkbox"><span>[필수] 개인정보 수집·이용에 동의합니다. 입력한 성함·연락처는 방문예약 상담 연락과 예약 접수에만 사용되며, 손영은 실장 비공개 접수함으로만 전달됩니다(공개·제3자 제공 없음).</span></label>
           <p class="err" id="eAgree"></p>
 
           <div class="form-foot">
@@ -1189,7 +1301,7 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
         <div><span>견본주택</span><b>전라남도 여수시 웅천동 1807-3번지</b></div>
         <div><span>운영 시간</span><b>방문 전 전화로 확인해 주세요</b></div>
       </div>
-      <p class="note">※ 운영 시간은 방문 전 전화로 확인해 주세요. 상담을 원하시는 날짜가 선택지에 없으면 문의사항에 원하시는 날짜를 적어 주세요. 이 페이지는 입력 내용을 서버에 저장하지 않습니다.</p>
+      <p class="note">※ 운영 시간은 방문 전 전화로 확인해 주세요. 상담을 원하시는 날짜가 선택지에 없으면 문의사항에 원하시는 날짜를 적어 주세요. 입력 내용은 손영은 실장 비공개 접수함으로만 전달되며 공개되지 않습니다.</p>
     </div>
   </section>
 
@@ -1220,7 +1332,7 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
   <div class="wrap">
     <div class="ft-grid">
       <div>
-        <div class="who">분양상담 손영은 실장</div>
+        <div class="who" id="sojeFootWho">분양상담 손영은 실장</div>
         <a class="tel" href="tel:01075347277">손영은 실장 010-7534-7277</a>
         <dl>
           <dt>견본주택</dt><dd>전라남도 여수시 웅천동 1807-3번지</dd>
@@ -1234,10 +1346,10 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
             <ol>
               <li>수집 항목 : 성함, 연락처, 방문 희망일·시간대(선택), 관심 평형(선택)</li>
               <li>수집·이용 목적 : 방문예약 접수 확인 및 분양 상담 연락</li>
-              <li>이용 방식 : 입력한 내용은 고객님 기기의 문자 앱에 문의 내용을 채우는 데에만 쓰이며, 이 페이지는 서버로 전송·저장하지 않습니다. 고객님이 문자를 전송하면 통신사 문자 서비스로 손영은 실장(010-7534-7277)에게 전달됩니다.</li>
+              <li>이용 방식 : 입력한 내용은 고객님 기기의 문자 앱에 문의 내용을 채우는 데 쓰이며, 손영은 실장의 비공개 접수함(접수 내역 확인용)으로만 전달됩니다. 공개 목록·제3자에게는 제공되지 않습니다. 고객님이 문자를 전송하면 통신사 문자 서비스로 손영은 실장(010-7534-7277)에게 전달됩니다.</li>
               <li>보유·이용 기간 : 상담 종료 또는 정보주체의 철회 시까지 보관 후 지체 없이 파기합니다.</li>
               <li>동의를 거부할 권리 : 동의를 거부하실 수 있으며, 이 경우 문자 접수 대신 전화(010-7534-7277)로 상담받으실 수 있습니다.</li>
-              <li>제3자 제공·국외 이전 없음 : 문의 내용을 별도로 수집·저장하거나 제3자에게 제공·국외 이전하지 않습니다.</li>
+              <li>제3자 제공 : 문의 내용은 손영은 실장의 비공개 접수함에만 보관되며 제3자에게 제공하지 않습니다.</li>
               <li>개인정보 보호 책임자 : 손영은 실장 · ☎ 010-7534-7277</li>
             </ol>
           </div>
@@ -1263,11 +1375,11 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
     <div class="panel-head">
       <span class="ph-k">여수 소제지구 · 1분 설문 이벤트</span>
       <h3 id="svTitle">여수 내 집 마련 1분 설문</h3>
-      <p>🎁 1분 모바일 설문 참여 시 다이소 모바일 상품권 <b>5,000원권</b> · 🎁 모델하우스 방문상담 시 <b>10,000원권</b></p>
+      <p id="svHeadSub">🎁 1분 모바일 설문 참여 시 다이소 모바일 상품권 <b>5,000원권</b> · 🎁 모델하우스 방문상담 시 <b>10,000원권</b></p>
       <button type="button" class="ov-x" data-ov-close aria-label="닫기">✕</button>
     </div>
     <div class="panel-body">
-      <div class="sv-strip">⏱ 30초 완료 · 👆 큰 버튼 터치형 · 🔒 동의 분리 · 선착순 30명 · 여수·순천·광양 거주자 기준 · 1인 1회 · 소진 시 종료</div>
+      <div class="sv-strip">⏱ 30초 완료 · 👆 큰 버튼 터치형 · 🔒 동의 분리 · <span id="svSeatLine">선착순 30명</span> · 여수·순천·광양 거주자 기준 · 1인 1회 · 소진 시 종료</div>
       <div class="sv-prog"><div class="bar"><i id="svProgFill" style="width:0%"></i></div><span id="svProgTx">진행 0 / 5</span></div>
 
       <form id="surveyForm" novalidate>
@@ -1545,6 +1657,880 @@ html.ln-locked, html.ln-locked body{overflow:hidden}
     </div>
   </div>
 </div>
+
+<!-- ══════════ 🔒 관리자 PIN 입력 모달 (3번 연속 터치 후에만 열림 · 평소에는 숨김) ══════════ -->
+<div id="pinOv" class="pin-ov" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden>
+  <div class="pin-box">
+    <div class="pin-head"><b id="pinTitle">🔒 관리자 확인</b><button type="button" class="pin-x" id="pinClose" aria-label="닫기">✕</button></div>
+    <p class="pin-sub">관리자 PIN을 입력해 주세요.</p>
+    <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" aria-label="관리자 PIN">
+    <p id="pinErr" class="pin-err" role="alert"></p>
+    <button type="button" id="pinGo" class="btn btn-rose" style="width:100%">확인</button>
+  </div>
+</div>
+
+<!-- ══════════ 🌿 SOJE 관리자 모드 (전체 화면 오버레이) ══════════ -->
+<div id="adminOv" class="adm-ov" role="dialog" aria-modal="true" aria-labelledby="admTitle" hidden>
+  <div class="adm-wrap">
+    <div class="adm-top">
+      <div class="adm-top-in">
+        <div class="adm-brand"><span aria-hidden="true">🌿</span><div><b id="admTitle">SOJE 관리자 모드</b><small>손영은 실장 전용 · 접수 내역 · 사이트 설정</small></div></div>
+        <div class="adm-topbtns">
+          <button type="button" class="adm-btn ghost" id="admRefresh">🔄 새로고침</button>
+          <button type="button" class="adm-btn ghost" id="admToPublic">👁 일반 화면으로</button>
+          <button type="button" class="adm-btn ghost" id="admLogout">🚪 로그아웃</button>
+        </div>
+      </div>
+    </div>
+    <div class="adm-body">
+      <div class="adm-tabs" role="tablist" aria-label="관리자 모드 탭">
+        <button type="button" class="adm-tab on" id="admTabBtnInbox" role="tab" aria-selected="true" aria-controls="admInbox" data-atab="inbox">📋 접수 내역 모아보기</button>
+        <button type="button" class="adm-tab" id="admTabBtnSite" role="tab" aria-selected="false" aria-controls="admSite" data-atab="site">⚙️ 사이트 관리</button>
+      </div>
+
+      <!-- ── 탭 1 : 접수 내역 모아보기 ── -->
+      <section id="admInbox" class="adm-pane" role="tabpanel" aria-labelledby="admTabBtnInbox">
+        <div class="adm-filters" id="admFilters" role="group" aria-label="구분 필터">
+          <button type="button" class="adm-f on" data-filter="all" aria-pressed="true">전체 <span data-cnt="all"></span></button>
+          <button type="button" class="adm-f" data-filter="survey" aria-pressed="false">1분 설문 <span data-cnt="survey"></span></button>
+          <button type="button" class="adm-f" data-filter="reserve" aria-pressed="false">방문예약 <span data-cnt="reserve"></span></button>
+          <button type="button" class="adm-f" data-filter="seller" aria-pressed="false">매도자 호가 <span data-cnt="seller"></span></button>
+        </div>
+        <div class="adm-sum">
+          <span id="admSummary">불러오는 중…</span>
+          <div class="adm-exports">
+            <button type="button" class="adm-btn sm" id="admCsv">📋 CSV 복사</button>
+            <button type="button" class="adm-btn sm" id="admTxt">📄 텍스트 복사</button>
+            <button type="button" class="adm-btn sm" id="admReload">↻ 시트 불러오기</button>
+          </div>
+        </div>
+        <p id="admRemoteNote" class="adm-note"></p>
+        <p id="admExMsg" class="adm-msg" role="status" hidden></p>
+        <div id="admCards" class="adm-cards"></div>
+        <p id="admEmpty" class="adm-empty" hidden>아직 접수된 내역이 없습니다. 1분 설문 · 방문예약 · 매도자 호가가 들어오면 여기에 표시됩니다.</p>
+      </section>
+
+      <!-- ── 탭 2 : 사이트 관리 ── -->
+      <section id="admSite" class="adm-pane" role="tabpanel" aria-labelledby="admTabBtnSite" hidden>
+
+        <div class="adm-box">
+          <h3 class="adm-h">🎁 1분 설문 이벤트 설정 <small>끄면 첫 화면 설문 배너·설문 버튼이 숨겨집니다</small></h3>
+          <label class="adm-sw"><span>이벤트 켜기 / 끄기<small>켜면 첫 화면에 1분 설문 이벤트 배너가 보입니다</small></span><input type="checkbox" id="siteSurveyOn" class="adm-sw-in" checked></label>
+          <div class="adm-row adm-row3">
+            <label class="adm-field">선착순 총 인원<input id="siteSurveyTotal" type="number" inputmode="numeric" min="0" max="9999" value="30"></label>
+            <label class="adm-field">현재 남은 자리<input id="siteSurveyLeft" type="number" inputmode="numeric" min="0" max="9999" value="30"></label>
+            <div class="adm-field">남은 자리 빠른 조절<div class="adm-quick"><button type="button" class="adm-btn" data-left-step="-1">−1</button><button type="button" class="adm-btn" data-left-step="1">+1</button></div></div>
+          </div>
+          <label class="adm-field">혜택 문구<input id="siteBenefit" type="text" maxlength="80" value="1분 설문 다이소 5,000원권 · 방문상담 10,000원권" placeholder="예) 1분 설문 다이소 5,000원권 · 방문상담 10,000원권"></label>
+          <p class="adm-note">첫 화면 설문 배너와 설문 창 상단에 그대로 표시됩니다.</p>
+        </div>
+
+        <div class="adm-box">
+          <h3 class="adm-h">📢 상단 한줄 공지 배너 <small>켜면 히어로 아래에 공지 띠가 표시됩니다</small></h3>
+          <label class="adm-sw"><span>공지 배너 켜기 / 끄기<small>켜면 첫 화면 히어로 바로 아래에 공지 띠가 보입니다</small></span><input type="checkbox" id="siteNoticeOn" class="adm-sw-in"></label>
+          <label class="adm-field">공지 문구<textarea id="siteNoticeText" rows="2" maxlength="140" placeholder="예) 이번 주말 모델하우스 정상 운영 · 방문 상담 환영합니다"></textarea></label>
+        </div>
+
+        <div class="adm-box">
+          <div class="adm-savebar">
+            <button type="button" class="adm-btn rose" id="siteSave">💾 사이트 설정 저장 · 화면에 바로 반영</button>
+            <button type="button" class="adm-btn" id="siteReset">↺ 설정 초기화</button>
+          </div>
+          <p id="siteMsg" class="adm-msg" role="status"></p>
+        </div>
+
+        <div class="adm-box">
+          <h3 class="adm-h">🔗 Google Apps Script 웹앱 연동 <small>시트로 접수 내역 자동 저장 · 다른 방문자 화면과 설정 공유</small></h3>
+          <label class="adm-field">웹앱 URL<input id="siteAppsUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+          <div class="adm-savebar">
+            <button type="button" class="adm-btn" id="siteAppsTest">🔌 연결 테스트</button>
+            <button type="button" class="adm-btn dark" id="siteAppsSave">💾 URL 저장 · 시트와 동기화</button>
+          </div>
+          <p id="siteAppsMsg" class="adm-msg" role="status"></p>
+          <details class="adm-fold">
+            <summary>📄 Apps Script 코드 보기 · 복사 (구글 시트 → 확장 프로그램 → Apps Script)</summary>
+            <p class="adm-note">① 구글 시트를 하나 만들고 → 확장 프로그램 → Apps Script에 아래 코드를 붙여넣습니다. ② 배포 → 새 배포 → 웹 앱 · 실행 계정 ‘나’ · 액세스 ‘모든 사용자’로 배포한 뒤, 나오는 URL을 위 칸에 붙여넣고 [연결 테스트] → [URL 저장]을 누릅니다. 이렇게 하면 설문·방문예약·매도자 호가 접수가 이 시트로 자동 저장되고, 저장한 사이트 설정이 다른 방문자 화면에도 반영됩니다.</p>
+            <pre id="admCode" class="adm-code"></pre>
+            <button type="button" class="adm-btn sm" id="admCodeCopy" style="margin-top:8px">📋 코드 복사</button>
+            <p id="admCodeMsg" class="adm-msg"></p>
+          </details>
+        </div>
+
+        <div class="adm-box">
+          <h3 class="adm-h">🔑 관리자 PIN 변경</h3>
+          <div class="adm-row">
+            <label class="adm-field">새 PIN (숫자 4~8자리)<input id="sitePinNew" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="새 PIN"></label>
+            <label class="adm-field">새 PIN 확인<input id="sitePinNew2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="새 PIN 한 번 더"></label>
+          </div>
+          <div class="adm-savebar"><button type="button" class="adm-btn dark" id="sitePinSave">🔑 PIN 변경 저장</button></div>
+          <p id="sitePinMsg" class="adm-msg" role="status"></p>
+          <p class="adm-note">기본 PIN은 7277입니다. PIN은 이 기기(localStorage)에 저장되고, Apps Script URL이 연결돼 있으면 시트의 ‘설정’ 탭에도 함께 저장됩니다.</p>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Apps Script 코드 원문 (관리자 모드 ‘사이트 관리’에서 복사용) -->
+<script type="text/plain" id="admCodeSrc">/** SOJE 접수·설정 시트 연동 (Google Apps Script · 웹 앱 배포용) */
+var REC = '접수';
+var SET = '설정';
+var P_KEYS = ['surveyOn','surveyTotal','surveyLeft','surveyBenefit','noticeOn','noticeText','adminPin'];
+var P_DEF = { surveyOn:'Y', surveyTotal:'30', surveyLeft:'30', surveyBenefit:'1분 설문 다이소 5,000원권 · 방문상담 10,000원권', noticeOn:'N', noticeText:'', adminPin:'7277' };
+var HEAD = ['접수ID','구분','접수일시','이름','동·호수','연락처','상세','진행상태','원본'];
+
+function json_(o){
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function ss_(){ return SpreadsheetApp.getActiveSpreadsheet(); }
+function sheet_(name, head){
+  var ss = ss_(); var sh = ss.getSheetByName(name);
+  if (!sh){ sh = ss.insertSheet(name); if (head) sh.appendRow(head); }
+  return sh;
+}
+function readSettings_(){
+  var sh = sheet_(SET); var vals = sh.getDataRange().getValues(); var o = {};
+  for (var k in P_DEF) o[k] = P_DEF[k];
+  for (var i = 1; i < vals.length; i++){
+    var key = String(vals[i][0] || '').trim();
+    if (key && vals[i][1] !== undefined && vals[i][1] !== '') o[key] = vals[i][1];
+  }
+  return o;
+}
+function writeSettings_(conf){
+  var sh = sheet_(SET);
+  sh.clear();
+  sh.appendRow(['키', '값']);
+  for (var i = 0; i < P_KEYS.length; i++){
+    var k = P_KEYS[i];
+    sh.appendRow([k, conf[k] !== undefined ? conf[k] : P_DEF[k]]);
+  }
+}
+function readRecords_(){
+  var sh = sheet_(REC, HEAD); var vals = sh.getDataRange().getValues(); var out = [];
+  for (var i = 1; i < vals.length; i++){
+    var r = vals[i]; if (!r[0]) continue;
+    var iso = '';
+    try { iso = (r[2] instanceof Date) ? r[2].toISOString() : String(r[2] || ''); } catch(e){ iso = String(r[2] || ''); }
+    out.push({ id:String(r[0]), kindLabel:String(r[1] || ''), createdAt:iso, name:String(r[3] || ''), unit:String(r[4] || ''), phone:String(r[5] || ''), detailText:String(r[6] || ''), status:String(r[7] || '신규') });
+  }
+  return out;
+}
+function toYN_(v){
+  var s = String(v);
+  return (v === true || s === 'true' || s === 'Y' || s === 'y' || s === '1' || s === 'ON' || s === 'on') ? 'Y' : 'N';
+}
+function doGet(e){
+  var p = (e && e.parameter) || {};
+  var action = p.action || 'public';
+  if (action === 'test') return json_({ ok:true, time:new Date().toISOString() });
+  var conf = readSettings_();
+  if (action === 'admin'){
+    if (String(p.pin || '') !== String(conf.adminPin || '7277')) return json_({ ok:false, error:'PIN이 올바르지 않습니다.' });
+    return json_({ ok:true, config: conf, records: readRecords_() });
+  }
+  var pub = {};
+  for (var i = 0; i < P_KEYS.length; i++){ var k = P_KEYS[i]; if (k !== 'adminPin') pub[k] = conf[k]; }
+  return json_({ ok:true, config: pub });
+}
+function doPost(e){
+  var body = {};
+  try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch(err){ return json_({ ok:false, error:'JSON 형식 오류' }); }
+  var lock = LockService.getScriptLock(); lock.tryLock(10000);
+  try {
+    var action = body.action || 'add';
+    var conf = readSettings_();
+    if (action === 'add'){
+      var rec = body.record || {};
+      var id = rec.id || ('RC-' + new Date().getTime());
+      var sh = sheet_(REC, HEAD); var vals = sh.getDataRange().getValues(); var row = 0;
+      for (var i = 1; i < vals.length; i++){ if (String(vals[i][0]) === String(id)){ row = i + 1; break; } }
+      var line = [ id, rec.kindLabel || rec.kind || '', new Date(), rec.name || '', rec.unit || '', rec.phone || '', rec.detailText || '', rec.status || '신규', rec.createdAt || '' ];
+      if (row) sh.getRange(row, 1, 1, line.length).setValues([line]);
+      else sh.appendRow(line);
+      return json_({ ok:true, id: id });
+    }
+    if (String(body.pin || '') !== String(conf.adminPin || '7277')) return json_({ ok:false, error:'PIN이 올바르지 않습니다.' });
+    if (action === 'saveSettings'){
+      var c2 = body.config || {}; var next = {};
+      for (var j = 0; j < P_KEYS.length; j++){ var k2 = P_KEYS[j]; next[k2] = (c2[k2] !== undefined) ? c2[k2] : conf[k2]; }
+      if (body.newPin) next.adminPin = String(body.newPin);
+      next.surveyOn = toYN_(next.surveyOn); next.noticeOn = toYN_(next.noticeOn);
+      writeSettings_(next);
+      return json_({ ok:true });
+    }
+    if (action === 'updateStatus'){
+      var sh2 = sheet_(REC, HEAD); var vals2 = sh2.getDataRange().getValues(); var n = 0;
+      for (var r = 1; r < vals2.length; r++){
+        if (String(vals2[r][0]) === String(body.id)){ sh2.getRange(r + 1, 8).setValue(body.status || '신규'); n++; }
+      }
+      return json_({ ok:true, updated:n });
+    }
+    return json_({ ok:false, error:'알 수 없는 action: ' + action });
+  } catch (err2){
+    return json_({ ok:false, error:String(err2 && err2.message || err2) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   🌿 SOJE 관리자 모드 (상단 ‘🌿 SOJE’ 로고 또는 푸터 ‘분양상담 손영은 실장’을 1.5초 이내 3번 연속 터치)
+   - 기본 PIN 7277 · ‘사이트 관리’에서 변경 저장 (localStorage + Apps Script 설정 동기화)
+   - 저장소: soje.cfg.v1(사이트 설정) · soje.admin.pin · soje.inbox.v1(접수) · soje.status.v1
+   - Apps Script 웹앱 URL 설정 시: 접수 JSON POST 자동 저장 · 접수/설정 GET 동기화
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var K = { cfg: "soje.cfg.v1", pin: "soje.admin.pin", inbox: "soje.inbox.v1", status: "soje.status.v1", sess: "soje.adm.sess" };
+  var DEF_CFG = {
+    appsUrl: "",
+    surveyOn: true,
+    surveyTotal: 30,
+    surveyLeft: 30,
+    surveyBenefit: "1분 설문 다이소 5,000원권 · 방문상담 10,000원권",
+    noticeOn: false,
+    noticeText: ""
+  };
+  var DEFAULT_PIN = "7277";
+  var STATUS = ["신규", "연락완료", "방문완료", "보류"];
+  var KIND_LABEL = { survey: "1분 설문", reserve: "방문예약", seller: "매도자 호가" };
+  var LABEL_KIND = { "1분 설문": "survey", "방문예약": "reserve", "매도자 호가": "seller" };
+
+  function jget(k, fb){ try { var s = localStorage.getItem(k); return s == null ? fb : JSON.parse(s); } catch(e){ return fb; } }
+  function jset(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  function sget(k, fb){ try { var s = localStorage.getItem(k); return s == null ? fb : s; } catch(e){ return fb; } }
+  function numOr(v, d){ var n = parseInt(v, 10); return isNaN(n) ? d : n; }
+  function isOn(v){ return v === true || v === 1 || v === "1" || v === "Y" || v === "y" || v === "ON" || v === "on" || v === "true"; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function digitsOf(p){ return String(p || "").replace(/[^0-9]/g, ""); }
+
+  function loadCfg(){
+    var o = jget(K.cfg, null), out = {};
+    for (var k in DEF_CFG) out[k] = DEF_CFG[k];
+    if (o && typeof o === "object") for (var k2 in DEF_CFG) if (o[k2] !== undefined && o[k2] !== null) out[k2] = o[k2];
+    out.surveyOn = isOn(out.surveyOn); out.noticeOn = isOn(out.noticeOn);
+    out.surveyTotal = Math.max(0, numOr(out.surveyTotal, 30)); out.surveyLeft = Math.max(0, numOr(out.surveyLeft, 30));
+    out.surveyBenefit = String(out.surveyBenefit || DEF_CFG.surveyBenefit).trim() || DEF_CFG.surveyBenefit;
+    out.noticeText = String(out.noticeText || "").trim();
+    out.appsUrl = String(out.appsUrl || "").trim();
+    return out;
+  }
+  var cfg = loadCfg();
+  function saveCfgLocal(){ jset(K.cfg, cfg); }
+  function getPin(){ return sget(K.pin, DEFAULT_PIN) || DEFAULT_PIN; }
+  function setPin(p){ try { localStorage.setItem(K.pin, p); } catch(e){} }
+  function publicCfg(){
+    return { surveyOn: cfg.surveyOn, surveyTotal: cfg.surveyTotal, surveyLeft: cfg.surveyLeft, surveyBenefit: cfg.surveyBenefit, noticeOn: cfg.noticeOn, noticeText: cfg.noticeText };
+  }
+  function seatShort(){
+    var left = Math.max(0, cfg.surveyLeft), total = Math.max(0, cfg.surveyTotal);
+    return left > 0 ? ("선착순 " + total + "명 중 " + left + "자리 남음") : ("선착순 " + total + "명 마감");
+  }
+
+  /* ── 일반 화면에 공개 설정 반영 ── */
+  function applyPublicConfig(){
+    var html = document.documentElement;
+    html.classList.toggle("survey-off", !cfg.surveyOn);
+    var nb = $("noticeBar"), ntx = $("noticeTx");
+    var showNotice = cfg.noticeOn && cfg.noticeText.length > 0;
+    if (nb) nb.hidden = !showNotice;
+    if (ntx) ntx.textContent = showNotice ? cfg.noticeText : "";
+    var benefit = cfg.surveyBenefit || DEF_CFG.surveyBenefit;
+    var bl = $("surveyBenefitLine"); if (bl) bl.textContent = benefit;
+    var sb = $("svHeadSub"); if (sb) sb.textContent = "🎁 " + benefit;
+    var left = Math.max(0, cfg.surveyLeft), total = Math.max(0, cfg.surveyTotal);
+    var short = seatShort();
+    var sl = $("surveySeatLine");
+    if (sl) sl.textContent = left > 0 ? (short + " · 여수·순천·광양 · 1인 1회 · 소진 시 종료") : (short + " · 다음 이벤트를 기대해 주세요");
+    var ssl = $("svSeatLine"); if (ssl) ssl.textContent = short;
+    var sband = $("surveyBanner");
+    if (sband) sband.setAttribute("aria-label", "1분 설문 이벤트 — " + benefit + " · " + short + " · 설문 열기");
+    var sst = $("svSubmit");
+    if (sst){
+      sst.disabled = left <= 0;
+      sst.textContent = left > 0 ? "🎁 1분 설문 제출하고 다이소 모바일 상품권 5,000원권 신청하기" : "선착순 마감 — 설문 이벤트가 종료되었습니다";
+    }
+  }
+
+  /* ── 원격(Apps Script) 통신 ── */
+  function apiUrl(url, params){
+    var u = String(url || "").trim();
+    if (!u) return "";
+    var q = [];
+    for (var k in params) if (params[k] !== undefined && params[k] !== null) q.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + q.join("&");
+  }
+  function remoteGet(action, pin, cb){
+    if (!cfg.appsUrl){ cb({ ok:false, error:"웹앱 URL이 설정되지 않았습니다." }); return; }
+    var u = apiUrl(cfg.appsUrl, { action: action, pin: pin || "", t: Date.now() });
+    fetch(u, { method: "GET", redirect: "follow", cache: "no-store" })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var o;
+        try { o = JSON.parse(t); } catch(e){ cb({ ok:false, error:"응답을 해석하지 못했습니다." }); return; }
+        cb(o);
+      })
+      .catch(function(err){ cb({ ok:false, error:"연결 실패: " + (err && err.message ? err.message : "네트워크 오류") }); });
+  }
+  function remotePost(payload, cb){
+    if (!cfg.appsUrl){ if (cb) cb({ ok:false, skip:true }); return; }
+    var body = JSON.stringify(payload);
+    fetch(cfg.appsUrl, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var o;
+        try { o = JSON.parse(t); } catch(e){ o = { ok:true }; }
+        if (cb) cb(o);
+      })
+      .catch(function(){
+        try { fetch(cfg.appsUrl, { method: "POST", mode: "no-cors", body: body }); } catch(e){}
+        if (cb) cb({ ok:false, error:"응답을 받지 못했습니다. (전송은 재시도했습니다)" });
+      });
+  }
+
+  /* ── 접수 기록 ── */
+  function inbox(){ var a = jget(K.inbox, []); return Array.isArray(a) ? a : []; }
+  function saveInbox(a){ if (a.length > 300) a = a.slice(-300); return jset(K.inbox, a); }
+  function statusMap(){ var o = jget(K.status, {}); return (o && typeof o === "object") ? o : {}; }
+  function toIso(s){
+    if (!s) return new Date().toISOString();
+    s = String(s).trim();
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) && !/[zZ]$|[+-]\d{2}:?\d{2}$/.test(s)){
+      var t = s.replace(" ", "T");
+      if (t.length === 16) t += ":00";
+      return t + "+09:00";
+    }
+    var d = new Date(s);
+    return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+  }
+  function fmtWhen(v){
+    var d = v ? new Date(v) : new Date();
+    if (isNaN(d.getTime())) return String(v || "");
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    return k.getUTCFullYear() + "." + p(k.getUTCMonth() + 1) + "." + p(k.getUTCDate()) + " " + p(k.getUTCHours()) + ":" + p(k.getUTCMinutes());
+  }
+  function pushRecordRemote(rec){
+    if (!cfg.appsUrl) return;
+    remotePost({ action: "add", record: rec }, function(){});
+  }
+  function addRecord(rec){
+    if (!rec) return null;
+    rec.id = rec.id || ("RC-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5));
+    rec.kind = rec.kind || "survey";
+    rec.kindLabel = KIND_LABEL[rec.kind] || rec.kind;
+    rec.createdAt = rec.createdAt || new Date().toISOString();
+    rec.detailText = String(rec.detailText || "");
+    rec.phone = String(rec.phone || "");
+    rec.name = String(rec.name || "");
+    rec.unit = String(rec.unit || "");
+    var a = inbox(), found = -1;
+    for (var i = 0; i < a.length; i++){ if (a[i] && a[i].id === rec.id){ found = i; break; } }
+    if (found >= 0){
+      if (!rec.status) rec.status = a[found].status || "신규";
+      a[found] = rec;
+    } else {
+      if (!rec.status) rec.status = "신규";
+      a.push(rec);
+    }
+    saveInbox(a);
+    pushRecordRemote(rec);
+    return rec;
+  }
+  function addSeller(it){
+    if (!it) return;
+    var prem = (it.prem == null || it.prem === "") ? null : Number(it.prem);
+    var pTxt = (prem == null || isNaN(prem)) ? "(미입력)" : ((prem > 0 ? "+" : "") + prem.toLocaleString("ko-KR") + "만 원");
+    addRecord({
+      id: it.id || ("SL-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)),
+      kind: "seller", name: "", unit: it.unit || "", phone: it.phone || "",
+      createdAt: toIso(it.savedAt),
+      detailText: ["동·호수: " + (it.unit || "—"), "희망 프리미엄(P): " + pTxt, "등록일시: " + (it.savedAt || "—"), "※ 2027.5.15 전매제한 해제 전 비공개 사전 등록(참고용)"].join("\n")
+    });
+  }
+  function resaleSellerRecords(){
+    var st = jget("soje.resale.v1", null), out = [];
+    if (!st || !Array.isArray(st.items)) return out;
+    st.items.forEach(function(it){
+      if (!it || it.kind !== "sellerAlert") return;
+      var prem = (it.prem == null || it.prem === "") ? null : Number(it.prem);
+      var pTxt = (prem == null || isNaN(prem)) ? "(미입력)" : ((prem > 0 ? "+" : "") + prem.toLocaleString("ko-KR") + "만 원");
+      out.push({
+        id: it.id || ("SL-" + String(it.savedAt || "").replace(/\D/g, "")),
+        kind: "seller", kindLabel: "매도자 호가", name: "", unit: it.unit || "", phone: it.phone || "",
+        status: STATUS.indexOf(it.status) >= 0 ? it.status : "신규", createdAt: toIso(it.savedAt),
+        detailText: ["동·호수: " + (it.unit || "—"), "희망 프리미엄(P): " + pTxt, "등록일시: " + (it.savedAt || "—"), "※ 2027.5.15 전매제한 해제 전 비공개 사전 등록(참고용)"].join("\n"),
+        fromResale: true
+      });
+    });
+    return out;
+  }
+  function localRecords(){
+    var map = {}, order = [];
+    function put(r){ if (r && r.id && !map[r.id]){ map[r.id] = r; order.push(r.id); } }
+    inbox().forEach(put);
+    resaleSellerRecords().forEach(put);
+    return order.map(function(id){ return map[id]; });
+  }
+  var remoteState = { loading: false, loaded: false, error: "", at: "", records: [] };
+  function normRemote(r){
+    var label = String(r.kindLabel || r.kind || "");
+    var kind = LABEL_KIND[label] || (KIND_LABEL[label] ? label : "survey");
+    var st = STATUS.indexOf(r.status) >= 0 ? r.status : "신규";
+    return {
+      id: String(r.id || ""), kind: kind, kindLabel: KIND_LABEL[kind] || label,
+      name: String(r.name || ""), unit: String(r.unit || ""), phone: String(r.phone || ""),
+      status: st, createdAt: r.createdAt || "", detailText: String(r.detailText || ""), fromRemote: true
+    };
+  }
+  function applyRemotePublic(rc){
+    if (!rc || typeof rc !== "object") return;
+    if (rc.surveyOn !== undefined) cfg.surveyOn = isOn(rc.surveyOn);
+    if (rc.surveyTotal !== undefined) cfg.surveyTotal = Math.max(0, numOr(rc.surveyTotal, cfg.surveyTotal));
+    if (rc.surveyLeft !== undefined) cfg.surveyLeft = Math.max(0, numOr(rc.surveyLeft, cfg.surveyLeft));
+    if (rc.surveyBenefit !== undefined && String(rc.surveyBenefit).trim()) cfg.surveyBenefit = String(rc.surveyBenefit).trim();
+    if (rc.noticeOn !== undefined) cfg.noticeOn = isOn(rc.noticeOn);
+    if (rc.noticeText !== undefined) cfg.noticeText = String(rc.noticeText || "").trim();
+  }
+  function fetchRemote(cb){
+    if (!cfg.appsUrl){ remoteState = { loading: false, loaded: false, error: "", at: "", records: [] }; if (cb) cb(); return; }
+    remoteState.loading = true;
+    remoteGet("admin", getPin(), function(o){
+      remoteState.loading = false;
+      if (o && o.ok){
+        remoteState.loaded = true; remoteState.error = ""; remoteState.at = new Date().toISOString();
+        remoteState.records = (Array.isArray(o.records) ? o.records : []).map(normRemote);
+        if (o.config && typeof o.config === "object"){
+          applyRemotePublic(o.config);
+          if (o.config.adminPin) setPin(String(o.config.adminPin));
+          saveCfgLocal(); applyPublicConfig(); fillSiteForm();
+        }
+      } else {
+        remoteState.loaded = false;
+        remoteState.error = (o && o.error) ? o.error : "시트를 불러오지 못했습니다.";
+      }
+      if (cb) cb();
+    });
+  }
+  function loadPublicSettings(){
+    if (!cfg.appsUrl) return;
+    remoteGet("public", "", function(o){
+      if (o && o.ok && o.config){
+        applyRemotePublic(o.config);
+        saveCfgLocal(); applyPublicConfig();
+        if (!$("adminOv").hidden) fillSiteForm();
+      }
+    });
+  }
+  function mergedRecords(){
+    var map = {}, order = [];
+    function put(r){ if (r && r.id && !map[r.id]){ map[r.id] = r; order.push(r.id); } }
+    localRecords().forEach(put);
+    remoteState.records.forEach(function(r){
+      if (!map[r.id]) put(r);
+      else {
+        if (r.fromRemote) map[r.id].fromRemote = true;
+        if (r.status && !statusMap()[r.id] && (map[r.id].status || "신규") === "신규") map[r.id].status = r.status;
+      }
+    });
+    var ov = statusMap();
+    var list = order.map(function(id){ var r = map[id]; if (ov[id]) r.status = ov[id]; return r; });
+    list.sort(function(a, b){ return (new Date(b.createdAt || 0).getTime() || 0) - (new Date(a.createdAt || 0).getTime() || 0); });
+    return list;
+  }
+
+  /* ── 접수 내역 탭 그리기 ── */
+  var uiState = { filter: "all" };
+  var exTimer = null;
+  function exMsg(text, isErr){
+    var el = $("admExMsg");
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = text || "";
+    el.className = "adm-msg" + (isErr ? " err" : "");
+    if (exTimer) clearTimeout(exTimer);
+    exTimer = setTimeout(function(){ el.hidden = true; }, 4200);
+  }
+  function smsHref(r){
+    var d = digitsOf(r.phone);
+    var body = "안녕하세요" + (r.name ? " " + r.name + "님" : "") + ", SOJE 분양상담 손영은 실장입니다. ";
+    if (r.kind === "reserve") body += "신청하신 모델하우스 방문예약 관련해 연락드립니다.";
+    else if (r.kind === "survey") body += "1분 설문 접수 감사합니다. 안내드릴 내용이 있어 연락드립니다.";
+    else body += "비공개 호가 사전 등록 확인차 연락드립니다.";
+    return "sms:" + d + "?body=" + encodeURIComponent(body);
+  }
+  function cardHtml(r){
+    var st = r.status || "신규";
+    var nm = r.kind === "seller" ? (r.unit || "(동·호수 미입력)") : (r.name || "(이름 없음)");
+    var sub = (r.kind !== "seller" && r.unit) ? " <small>· " + esc(r.unit) + "</small>" : "";
+    var ph = r.phone || "";
+    var telBtn = ph ? '<a class="adm-contact tel" href="tel:' + esc(digitsOf(ph)) + '" aria-label="' + esc(nm + " " + ph + " 전화") + '">📞 전화</a>' : "";
+    var smsBtn = ph ? '<a class="adm-contact sms" href="' + esc(smsHref(r)) + '" aria-label="' + esc(nm + " " + ph + " 문자") + '">💬 문자</a>' : "";
+    var delBtn = r.fromRemote ? "" : '<button type="button" class="adm-btn sm danger" data-act="del" data-id="' + esc(r.id) + '">🗑 삭제</button>';
+    var opts = STATUS.map(function(s){ return '<option value="' + s + '"' + (s === st ? " selected" : "") + '>' + s + '</option>'; }).join("");
+    var detail = esc(r.detailText || "").replace(/\n/g, "<br>");
+    return '<article class="adm-card" data-id="' + esc(r.id) + '">' +
+      '<div class="adm-card-h"><span class="adm-badge k-' + esc(r.kind) + '">' + esc(r.kindLabel) + '</span>' +
+      '<span class="adm-when">' + esc(fmtWhen(r.createdAt)) + '</span>' +
+      '<span class="adm-src' + (r.fromRemote ? " remote" : "") + '">' + (r.fromRemote ? "📡 시트" : "📱 이 기기") + '</span></div>' +
+      '<div class="adm-card-nm">' + esc(nm) + sub + '</div>' +
+      '<div class="adm-phone"><span class="adm-ph-tx">' + esc(ph || "연락처 없음") + '</span>' + telBtn + smsBtn + '</div>' +
+      '<div class="adm-detail">' + (detail || "상세 내용 없음") + '</div>' +
+      '<div class="adm-card-f"><label class="adm-status">진행 상태 <select class="adm-sel" data-act="status" data-id="' + esc(r.id) + '" aria-label="진행 상태">' + opts + '</select></label>' + delBtn + '</div>' +
+      '</article>';
+  }
+  function filteredRecords(){
+    var all = mergedRecords();
+    if (uiState.filter === "all") return all;
+    return all.filter(function(r){ return r.kind === uiState.filter; });
+  }
+  function renderInbox(){
+    var all = mergedRecords();
+    var counts = { all: all.length, survey: 0, reserve: 0, seller: 0 };
+    all.forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
+    var fbtns = document.querySelectorAll("#admFilters .adm-f");
+    for (var i = 0; i < fbtns.length; i++){
+      var f = fbtns[i].getAttribute("data-filter"), on = f === uiState.filter;
+      fbtns[i].classList.toggle("on", on);
+      fbtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      var c = fbtns[i].querySelector("[data-cnt]");
+      if (c) c.textContent = "(" + (counts[f] != null ? counts[f] : 0) + ")";
+    }
+    var list = filteredRecords();
+    var newCnt = 0;
+    all.forEach(function(r){ if ((r.status || "신규") === "신규") newCnt++; });
+    $("admSummary").textContent = "전체 " + all.length + "건 · 신규 " + newCnt + "건" + (uiState.filter !== "all" ? " · " + KIND_LABEL[uiState.filter] + " " + list.length + "건" : "");
+    var rn = $("admRemoteNote");
+    if (!cfg.appsUrl){
+      rn.textContent = "🔒 구글 시트 연동 URL이 아직 없어 이 기기(브라우저)에 저장된 내역만 표시 중입니다. ‘사이트 관리’에서 웹앱 URL을 연결하면 다른 방문자의 접수도 여기 모아 볼 수 있습니다.";
+    } else if (remoteState.loading){
+      rn.textContent = "📡 구글 시트에서 접수 내역을 불러오는 중…";
+    } else if (remoteState.loaded){
+      rn.textContent = "✅ 구글 시트 연동 중 · 시트 접수 " + remoteState.records.length + "건 불러옴 (" + fmtWhen(remoteState.at) + ") · 이 기기 기록 " + localRecords().length + "건";
+    } else if (remoteState.error){
+      rn.textContent = "⚠️ 시트 연동 오류: " + remoteState.error + " — 이 기기 기록만 표시합니다.";
+    } else {
+      rn.textContent = "시트 연동 URL이 설정되어 있습니다. [↻ 시트 불러오기]를 눌러 접수 내역을 가져오세요.";
+    }
+    var box = $("admCards");
+    box.innerHTML = list.map(cardHtml).join("");
+    $("admEmpty").hidden = list.length > 0;
+  }
+  function setStatus(id, status){
+    if (STATUS.indexOf(status) < 0) return;
+    var a = inbox(), hit = false;
+    for (var i = 0; i < a.length; i++) if (a[i] && a[i].id === id){ a[i].status = status; hit = true; break; }
+    if (hit) saveInbox(a);
+    var st = jget("soje.resale.v1", null);
+    if (st && Array.isArray(st.items)){
+      var ch = false;
+      st.items.forEach(function(it){ if (it && it.id === id){ it.status = status; ch = true; } });
+      if (ch) jset("soje.resale.v1", st);
+    }
+    if (!hit){
+      var ov = statusMap(); ov[id] = status; jset(K.status, ov);
+    }
+    if (cfg.appsUrl){
+      remotePost({ action: "updateStatus", pin: getPin(), id: id, status: status }, function(o){
+        if (o && o.ok && o.updated === 0) exMsg("이 기기 상태만 바꿨습니다. (시트에 같은 접수번호가 없습니다)", true);
+      });
+    }
+  }
+  function deleteLocal(id){
+    var a = inbox(), b = a.filter(function(r){ return r && r.id !== id; });
+    if (b.length !== a.length) saveInbox(b);
+    var st = jget("soje.resale.v1", null);
+    if (st && Array.isArray(st.items)){
+      var n = st.items.length;
+      st.items = st.items.filter(function(it){ return !it || it.id !== id; });
+      if (st.items.length !== n) jset("soje.resale.v1", st);
+    }
+    var ov = statusMap();
+    if (ov[id]){ delete ov[id]; jset(K.status, ov); }
+  }
+  function csvCell(s){ s = String(s == null ? "" : s).replace(/\r?\n/g, " / "); return '"' + s.replace(/"/g, '""') + '"'; }
+  function toCsv(list){
+    var lines = ["접수일시,구분,이름,평형·동호수,연락처,상세,진행상태,출처"];
+    list.forEach(function(r){
+      lines.push([fmtWhen(r.createdAt), r.kindLabel, r.name || "", r.unit || "", r.phone || "", r.detailText || "", r.status || "신규", r.fromRemote ? "시트" : "이 기기"].map(csvCell).join(","));
+    });
+    return "\ufeff" + lines.join("\r\n");
+  }
+  function toTxt(list){
+    var out = ["[SOJE 접수 내역] " + fmtWhen(new Date().toISOString()) + " · " + list.length + "건"];
+    list.forEach(function(r, i){
+      out.push("");
+      out.push((i + 1) + ". [" + r.kindLabel + "] " + fmtWhen(r.createdAt) + " · " + (r.status || "신규"));
+      out.push("   이름/동·호수: " + ((r.kind === "seller" ? r.unit : r.name) || "-") + (r.unit && r.kind !== "seller" ? " (" + r.unit + ")" : ""));
+      out.push("   연락처: " + (r.phone || "-"));
+      String(r.detailText || "").split("\n").forEach(function(line){ if (line) out.push("   " + line); });
+    });
+    return out.join("\n");
+  }
+  function doExport(kind){
+    var list = filteredRecords();
+    if (!list.length){ exMsg("내보낼 접수 내역이 없습니다.", true); return; }
+    var text = kind === "csv" ? toCsv(list) : toTxt(list);
+    window.sojeCopy(text, function(ok){
+      exMsg(ok ? ("✅ " + (kind === "csv" ? "CSV" : "텍스트") + " " + list.length + "건을 복사했습니다.") : "복사가 막혔습니다. 화면에서 길게 눌러 직접 복사해 주세요.", !ok);
+    });
+  }
+
+  /* ── 사이트 관리 탭 ── */
+  function fillSiteForm(){
+    if ($("siteSurveyOn")) $("siteSurveyOn").checked = cfg.surveyOn;
+    if ($("siteSurveyTotal")) $("siteSurveyTotal").value = cfg.surveyTotal;
+    if ($("siteSurveyLeft")) $("siteSurveyLeft").value = cfg.surveyLeft;
+    if ($("siteBenefit")) $("siteBenefit").value = cfg.surveyBenefit;
+    if ($("siteNoticeOn")) $("siteNoticeOn").checked = cfg.noticeOn;
+    if ($("siteNoticeText")) $("siteNoticeText").value = cfg.noticeText;
+    if ($("siteAppsUrl")) $("siteAppsUrl").value = cfg.appsUrl;
+  }
+  function readSiteForm(){
+    var total = Math.max(0, numOr($("siteSurveyTotal").value, 30));
+    var left = Math.max(0, numOr($("siteSurveyLeft").value, 0));
+    if (left > total) left = total;
+    return {
+      appsUrl: String($("siteAppsUrl").value || "").trim(),
+      surveyOn: !!$("siteSurveyOn").checked,
+      surveyTotal: total, surveyLeft: left,
+      surveyBenefit: String($("siteBenefit").value || "").trim() || DEF_CFG.surveyBenefit,
+      noticeOn: !!$("siteNoticeOn").checked,
+      noticeText: String($("siteNoticeText").value || "").trim()
+    };
+  }
+  function siteMsg(text, isErr, which){
+    var el = $(which || "siteMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "adm-msg" + (isErr ? " err" : "");
+  }
+  function siteSave(){
+    cfg = readSiteForm(); saveCfgLocal(); applyPublicConfig(); fillSiteForm();
+    if (!cfg.appsUrl){ siteMsg("✅ 저장했습니다. 이 화면에 바로 반영됐습니다. (시트 연동 URL 미설정 — 이 기기에만 저장)"); return; }
+    siteMsg("저장했습니다. 구글 시트로 동기화 중…");
+    remotePost({ action: "saveSettings", pin: getPin(), config: publicCfg() }, function(o){
+      if (o && o.ok) siteMsg("✅ 저장 완료 · 화면에 바로 반영 + 구글 시트 설정 동기화 완료");
+      else siteMsg("이 화면에는 저장했지만 시트 동기화는 실패했습니다: " + ((o && o.error) || "응답 없음"), true);
+    });
+  }
+  var resetArmed = false, resetTimer = null;
+  function siteReset(){
+    var btn = $("siteReset");
+    if (!resetArmed){
+      resetArmed = true; btn.textContent = "⚠️ 한 번 더 누르면 초기화";
+      resetTimer = setTimeout(function(){ resetArmed = false; btn.textContent = "↺ 설정 초기화"; }, 3200);
+      return;
+    }
+    resetArmed = false; clearTimeout(resetTimer); btn.textContent = "↺ 설정 초기화";
+    var url = cfg.appsUrl;
+    cfg = {};
+    for (var k in DEF_CFG) cfg[k] = DEF_CFG[k];
+    cfg.appsUrl = url;
+    saveCfgLocal(); applyPublicConfig(); fillSiteForm();
+    siteMsg("↺ 사이트 설정(설문 이벤트 · 공지)을 기본값으로 되돌렸습니다. 연동 URL과 PIN은 유지됩니다.");
+    if (url) remotePost({ action: "saveSettings", pin: getPin(), config: publicCfg() }, function(){});
+  }
+  function appsTest(){
+    cfg.appsUrl = String($("siteAppsUrl").value || "").trim();
+    if (!cfg.appsUrl){ siteMsg("웹앱 URL을 입력해 주세요.", true, "siteAppsMsg"); return; }
+    siteMsg("연결 확인 중…", false, "siteAppsMsg");
+    remoteGet("test", "", function(o){
+      if (!o || !o.ok){ siteMsg("❌ 웹앱에 연결되지 않았습니다: " + ((o && o.error) || "응답 없음"), true, "siteAppsMsg"); return; }
+      remoteGet("public", "", function(p){
+        if (p && p.ok){
+          var c = p.config || {};
+          siteMsg("✅ 연결 성공 · 설문 " + (isOn(c.surveyOn) ? "ON" : "OFF") + " · 남은 자리 " + numOr(c.surveyLeft, cfg.surveyLeft) + "명 · 공지 " + (isOn(c.noticeOn) ? "ON" : "OFF"), false, "siteAppsMsg");
+        } else siteMsg("✅ 웹앱 응답 확인 · 공개 설정 읽기는 실패했습니다: " + ((p && p.error) || "응답 없음"), true, "siteAppsMsg");
+      });
+    });
+  }
+  function appsSave(){
+    cfg = readSiteForm(); saveCfgLocal(); applyPublicConfig(); fillSiteForm();
+    if (!cfg.appsUrl){ siteMsg("웹앱 URL을 입력해 주세요. URL이 없으면 이 기기에만 저장됩니다.", true, "siteAppsMsg"); return; }
+    siteMsg("연결 확인 후 설정을 시트로 보내는 중…", false, "siteAppsMsg");
+    remoteGet("test", "", function(o){
+      if (!o || !o.ok){ siteMsg("❌ 웹앱에 연결되지 않았습니다: " + ((o && o.error) || "응답 없음"), true, "siteAppsMsg"); return; }
+      remotePost({ action: "saveSettings", pin: getPin(), config: publicCfg() }, function(r){
+        if (r && r.ok){
+          siteMsg("✅ URL 저장 · 연결 성공 · 구글 시트 설정 동기화 완료", false, "siteAppsMsg");
+          fetchRemote(function(){ renderInbox(); });
+        } else siteMsg("웹앱은 응답했지만 설정 저장에 실패했습니다: " + ((r && r.error) || "응답 없음"), true, "siteAppsMsg");
+      });
+    });
+  }
+  function pinSave(){
+    var n1 = String($("sitePinNew").value || "").replace(/\D/g, "");
+    var n2 = String($("sitePinNew2").value || "").replace(/\D/g, "");
+    if (!/^\d{4,8}$/.test(n1)){ siteMsg("새 PIN은 숫자 4~8자리로 입력해 주세요.", true, "sitePinMsg"); return; }
+    if (n1 !== n2){ siteMsg("새 PIN 확인이 일치하지 않습니다.", true, "sitePinMsg"); return; }
+    var old = getPin();
+    setPin(n1);
+    $("sitePinNew").value = ""; $("sitePinNew2").value = "";
+    if (!cfg.appsUrl){ siteMsg("✅ PIN을 변경했습니다. 이 기기에만 저장됐습니다.", false, "sitePinMsg"); return; }
+    remotePost({ action: "saveSettings", pin: old, newPin: n1, config: publicCfg() }, function(o){
+      if (o && o.ok) siteMsg("✅ PIN 변경 완료 · 구글 시트 설정에도 저장했습니다.", false, "sitePinMsg");
+      else siteMsg("이 기기 PIN은 변경했지만 시트 저장은 실패했습니다: " + ((o && o.error) || "응답 없음"), true, "sitePinMsg");
+    });
+  }
+
+  /* ── 진입(3번 연속 터치) · PIN 모달 · 관리자 화면 ── */
+  var pinOv = $("pinOv"), adminOv = $("adminOv");
+  function isLoggedIn(){ try { return sessionStorage.getItem(K.sess) === "1"; } catch(e){ return false; } }
+  function openPin(){
+    if (isLoggedIn()){ openAdmin(); return; }
+    pinOv.hidden = false;
+    $("pinErr").textContent = ""; $("pinInput").value = "";
+    document.documentElement.classList.add("adm-lock");
+    setTimeout(function(){ try { $("pinInput").focus(); } catch(e){} }, 40);
+  }
+  function closePin(){
+    pinOv.hidden = true;
+    if (adminOv.hidden) document.documentElement.classList.remove("adm-lock");
+  }
+  function tryPin(){
+    var v = String($("pinInput").value || "").replace(/\D/g, "");
+    if (v && v === getPin()){
+      try { sessionStorage.setItem(K.sess, "1"); } catch(e){}
+      closePin(); openAdmin();
+    } else {
+      $("pinErr").textContent = "PIN이 올바르지 않습니다.";
+      $("pinInput").value = "";
+      try { $("pinInput").focus(); } catch(e){}
+    }
+  }
+  function openAdmin(){
+    adminOv.hidden = false;
+    document.documentElement.classList.add("adm-lock");
+    fillSiteForm(); renderInbox();
+    if (cfg.appsUrl) fetchRemote(function(){ renderInbox(); });
+    try { adminOv.scrollTop = 0; } catch(e){}
+  }
+  function closeAdmin(toLogout){
+    adminOv.hidden = true;
+    if (toLogout){ try { sessionStorage.removeItem(K.sess); } catch(e){} }
+    if (pinOv.hidden) document.documentElement.classList.remove("adm-lock");
+  }
+  function showTab(name){
+    var btns = document.querySelectorAll("[data-atab]");
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i], on = b.getAttribute("data-atab") === name;
+      b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false");
+    }
+    $("admInbox").hidden = name !== "inbox";
+    $("admSite").hidden = name !== "site";
+    if (name === "site") fillSiteForm();
+  }
+  function bindTriple(el){
+    if (!el) return;
+    var cnt = 0, last = 0;
+    el.addEventListener("click", function(){
+      var now = Date.now();
+      if (now - last <= 1500) cnt++; else cnt = 1;
+      last = now;
+      if (cnt >= 3){ cnt = 0; last = 0; openPin(); }
+    });
+  }
+  bindTriple($("sojeBrand"));
+  bindTriple($("sojeFootWho"));
+
+  /* PIN 모달 이벤트 */
+  if (pinOv){
+    $("pinGo").addEventListener("click", tryPin);
+    $("pinClose").addEventListener("click", closePin);
+    pinOv.addEventListener("click", function(e){ if (e.target === pinOv) closePin(); });
+    $("pinInput").addEventListener("keydown", function(e){ if (e.key === "Enter" || e.keyCode === 13){ e.preventDefault(); tryPin(); } });
+  }
+  document.addEventListener("keydown", function(e){
+    if ((e.key === "Escape" || e.keyCode === 27) && pinOv && !pinOv.hidden) closePin();
+  });
+
+  /* 관리자 상단 버튼 */
+  $("admToPublic").addEventListener("click", function(){ closeAdmin(false); });
+  $("admLogout").addEventListener("click", function(){ closeAdmin(true); });
+  $("admRefresh").addEventListener("click", function(){
+    if (cfg.appsUrl){ fetchRemote(function(){ renderInbox(); exMsg("🔄 새로고침했습니다. (구글 시트에서 다시 불러옴)"); }); }
+    else { renderInbox(); exMsg("🔄 새로고침했습니다. (웹앱 URL 미설정 — 이 기기 기록)"); }
+  });
+
+  /* 탭 */
+  document.querySelectorAll("[data-atab]").forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-atab")); });
+  });
+
+  /* 접수 내역 이벤트 */
+  $("admFilters").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-filter]"); if (!b) return;
+    uiState.filter = b.getAttribute("data-filter"); renderInbox();
+  });
+  $("admCards").addEventListener("change", function(e){
+    var s = e.target.closest("select[data-act='status']"); if (!s) return;
+    setStatus(s.getAttribute("data-id"), s.value);
+    renderInbox();
+  });
+  $("admCards").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act='del']"); if (!b) return;
+    if (b.getAttribute("data-armed") !== "1"){
+      b.setAttribute("data-armed", "1"); b.textContent = "한 번 더 누르면 삭제";
+      setTimeout(function(){ try { if (b.isConnected){ b.removeAttribute("data-armed"); b.textContent = "🗑 삭제"; } } catch(err){} }, 3200);
+      return;
+    }
+    deleteLocal(b.getAttribute("data-id"));
+    renderInbox();
+    exMsg("🗑 이 기기의 기록을 삭제했습니다.");
+  });
+  $("admCsv").addEventListener("click", function(){ doExport("csv"); });
+  $("admTxt").addEventListener("click", function(){ doExport("txt"); });
+  $("admReload").addEventListener("click", function(){
+    if (!cfg.appsUrl){ exMsg("웹앱 URL이 설정되지 않았습니다. ‘사이트 관리’에서 먼저 연결해 주세요.", true); return; }
+    remoteState.loading = true; renderInbox();
+    fetchRemote(function(){ renderInbox(); exMsg(remoteState.loaded ? "📡 시트에서 접수 내역을 다시 불러왔습니다." : ("시트를 불러오지 못했습니다: " + remoteState.error), !remoteState.loaded); });
+  });
+
+  /* 사이트 관리 이벤트 */
+  $("admSite").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-left-step]"); if (!b) return;
+    var step = numOr(b.getAttribute("data-left-step"), 0);
+    var total = Math.max(0, numOr($("siteSurveyTotal").value, 30));
+    var cur = Math.max(0, numOr($("siteSurveyLeft").value, 0));
+    var next = Math.max(0, Math.min(total, cur + step));
+    $("siteSurveyLeft").value = next;
+  });
+  $("siteSave").addEventListener("click", siteSave);
+  $("siteReset").addEventListener("click", siteReset);
+  $("siteAppsTest").addEventListener("click", appsTest);
+  $("siteAppsSave").addEventListener("click", appsSave);
+  $("sitePinSave").addEventListener("click", pinSave);
+  $("admCode").textContent = ($("admCodeSrc") ? $("admCodeSrc").textContent : "").trim();
+  $("admCodeCopy").addEventListener("click", function(){
+    var code = $("admCode").textContent || "";
+    window.sojeCopy(code, function(ok){ siteMsg(ok ? "✅ Apps Script 코드를 복사했습니다. 구글 시트의 Apps Script 편집기에 붙여넣으세요." : "복사가 막혔으면 코드 영역을 길게 눌러 직접 복사해 주세요.", !ok, "admCodeMsg"); });
+  });
+
+  /* 공개 API (설문·방문예약·매도자 호가 폼에서 호출) */
+  window.SOJE_ADMIN = {
+    addRecord: addRecord,
+    addSeller: addSeller,
+    canSurvey: function(){ return cfg.surveyOn && cfg.surveyLeft > 0; },
+    surveyBlockMsg: function(){ return !cfg.surveyOn ? "현재 1분 설문 이벤트가 진행 중이 아닙니다." : "선착순 마감되어 1분 설문 이벤트 신청이 종료되었습니다."; },
+    eventLine: function(){
+      var b = cfg.surveyBenefit || DEF_CFG.surveyBenefit;
+      return "🎁 " + b + " (" + seatShort() + " · 소진 시 조기 종료 · 1인 1회 · 여수·순천·광양 거주자 기준)";
+    },
+    getConfig: function(){ return cfg; }
+  };
+
+  /* 페이지 로드 시: 로컬 설정 반영 → Apps Script URL 있으면 공개 설정 자동 반영 */
+  applyPublicConfig();
+  loadPublicSettings();
+})();
+</script>
+
 
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -1831,6 +2817,7 @@ var SOJE_TO = "01075347277";
 
   form.addEventListener("submit", function(e){
     if (e && e.preventDefault) e.preventDefault();
+    if (window.SOJE_ADMIN && !window.SOJE_ADMIN.canSurvey()){ setMsg(window.SOJE_ADMIN.surveyBlockMsg()); return; }
     var unit = radioVal("unit");
     var when = radioVal("when");
     var wants = checkVals("wants");
@@ -1850,6 +2837,17 @@ var SOJE_TO = "01075347277";
     setMsg("");
 
     var ref = makeRef();
+    if (window.SOJE_ADMIN) window.SOJE_ADMIN.addRecord({
+      id: ref, kind: "survey", name: name, unit: unit, phone: phone,
+      createdAt: new Date().toISOString(),
+      detailText: [
+        "관심 평형: " + unit,
+        "희망 입주·이사 시기: " + when,
+        "궁금한 것: " + wants.join(", "),
+        "모델하우스 방문 의향: " + visit,
+        "마케팅 문자 동의: " + (agreeOpt ? "Y" : "N")
+      ].join("\n")
+    });
     var body = [
       "[1분설문] 접수번호 " + ref,
       "· 성함: " + name + " / 연락처: " + phone,
@@ -1881,7 +2879,7 @@ var SOJE_TO = "01075347277";
     $("svResNextWhen").textContent = WHEN_NOTE[when] || "";
     $("svResNextVisit").textContent = VISIT_NOTE[visit] || "신청하신 방문 의향을 손영은 실장이 확인 후 안내드립니다.";
     $("svPreview").textContent = body;
-    $("svResBase").textContent = "접수는 고객님 휴대폰 문자 앱에서 손영은 실장(010-7534-7277)에게 전송됩니다. 본인 확인 후 문자 발송 — 🎁 1분 모바일 설문 참여 시 다이소 모바일 상품권 5,000원권 · 🎁 모델하우스 방문상담 시 다이소 모바일 상품권 10,000원권 (선착순 30명 · 소진 시 조기 종료 · 1인 1회 · 여수·순천·광양 거주자 기준).";
+    $("svResBase").textContent = "접수는 고객님 휴대폰 문자 앱에서 손영은 실장(010-7534-7277)에게 전송됩니다. 본인 확인 후 문자 발송 — " + (window.SOJE_ADMIN ? window.SOJE_ADMIN.eventLine() : "🎁 1분 모바일 설문 참여 시 다이소 모바일 상품권 5,000원권 · 🎁 모델하우스 방문상담 시 다이소 모바일 상품권 10,000원권 (선착순 30명 · 소진 시 조기 종료 · 1인 1회 · 여수·순천·광양 거주자 기준)") + ".";
 
     var smsLink = $("svSmsLink");
     var telLink = $("svTelLink");
@@ -1912,6 +2910,7 @@ var SOJE_TO = "01075347277";
   }
 
   window.sojeOpenSurvey = function(){
+    if (window.SOJE_ADMIN && !window.SOJE_ADMIN.canSurvey()) return;
     window.sojeOpenOv(ov);
     try { ov.scrollTop = 0; } catch(e){}
     progress();
@@ -1998,6 +2997,17 @@ var SOJE_TO = "01075347277";
     store(K.date, fDate.value); store(K.time, fTime.value);
     store(K.type, fType.value); store(K.memo, fMemo.value); store(K.sent, "1");
     savedNote.hidden = true;
+    if (window.SOJE_ADMIN) window.SOJE_ADMIN.addRecord({
+      id: "RV-" + Date.now().toString(36).toUpperCase(), kind: "reserve",
+      name: fName.value.trim(), unit: fType.value || "", phone: fPhone.value,
+      createdAt: new Date().toISOString(),
+      detailText: [
+        "방문 희망일: " + fmtDate(fDate.value),
+        "시간대: " + (fTime.value || "상관없음"),
+        "관심 평형: " + (fType.value || "미정 · 상담 후 결정"),
+        "문의사항: " + (fMemo.value.trim() || "-")
+      ].join("\n")
+    });
 
     $("dName").textContent = fName.value.trim();
     $("dPhone").textContent = fPhone.value;
@@ -2474,12 +3484,13 @@ var SOJE_TO = "01075347277";
           if (st.items[j].id === editingId){ sup.id = editingId; st.items[j] = sup; break; }
         }
         editingId = null;
-        toast("기록을 수정 저장했습니다. 이 브라우저에만 저장됩니다.");
+        toast("기록을 수정 저장했습니다. 비공개 접수함에 반영됩니다.");
       } else {
         st.items.push(sup);
         if (st.items.length > 30) st.items = st.items.slice(-30);
-        toast("이 브라우저에만 저장했습니다. 다른 방문자·서버에는 전송되지 않습니다.");
+        toast("비공개 접수함에 저장했습니다. 공개 화면·다른 방문자에게는 표시되지 않습니다.");
       }
+      if (window.SOJE_ADMIN) window.SOJE_ADMIN.addSeller(sup);
       saveDraft(); render(); renderList();
       return;
     }
@@ -2500,7 +3511,7 @@ var SOJE_TO = "01075347277";
     } else {
       st.items.push(item);
       if (st.items.length > 30) st.items = st.items.slice(-30);
-      toast("이 브라우저에만 저장했습니다. 다른 방문자·서버에는 전송되지 않습니다.");
+      toast("이 브라우저에만 저장했습니다. 공개 화면·다른 방문자에게는 보이지 않습니다.");
     }
     saveDraft(); render(); renderList();
   });
@@ -2534,6 +3545,20 @@ var SOJE_TO = "01075347277";
       if (ok) toast("내용을 복사했어요. 문자 앱에 그대로 붙여넣어 보내 주세요.");
       else toast("복사가 막혀 있으면 ‘문자 보내기’ 버튼을 눌러 문자 앱에 붙여넣어 보내 주세요.", true);
     });
+  });
+
+  /* 매도자 ‘비공개 문자 보내기’를 누르면 접수 내역에도 남긴다 (관리자 모드 접수 내역) */
+  if (el.sms) el.sms.addEventListener("click", function(){
+    if (!(window.SOJE_ADMIN && state.role === "seller" && sellerReady())) return;
+    var sv = sellerVals(), hit = null;
+    for (var i = st.items.length - 1; i >= 0; i--){
+      var it = st.items[i];
+      if (it && it.kind === "sellerAlert" && it.unit === sv.unit && phoneDigits(it.phone || "") === sv.phone && Number(it.prem) === Number(sv.prem)){ hit = it; break; }
+    }
+    var d = new Date();
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    var savedAt = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    window.SOJE_ADMIN.addSeller({ id: hit ? hit.id : ("SL-" + d.getTime().toString(36) + Math.random().toString(36).slice(2, 5)), unit: sv.unit, prem: sv.prem, phone: fmtPhone(el.phone.value), savedAt: savedAt });
   });
 
   applyDraft(st.draft);
