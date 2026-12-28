@@ -744,6 +744,97 @@ html.adm-lock,html.adm-lock body{overflow:hidden}
 .adm-fold{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 .adm-fold summary{font-size:12.5px;font-weight:800;color:var(--emerald);cursor:pointer;padding:6px 0;line-height:1.45}
 .adm-code{width:100%;max-height:280px;overflow:auto;margin:8px 0 0;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;white-space:pre;tab-size:2}
+/* ══════════ 📊 전매시세판 (관리자 모드 탭 3 · 동별/타입별 집계 · 계약 원장) ══════════ */
+.adm-tabs{gap:4px}
+.adm-tab{padding-left:3px;padding-right:3px;font-size:12px;letter-spacing:-.04em}
+@media(min-width:640px){.adm-tab{font-size:13.5px;letter-spacing:-.01em;padding-left:6px;padding-right:6px}}
+.adm-btn.gold{background:linear-gradient(135deg,#D9B676,#C39A56 55%,#B58A49);border-color:#A57E42;color:#33240E}
+.bd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bd-stat{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 6px;text-align:center;min-width:0}
+.bd-stat b{display:block;font-family:var(--serif);font-size:16.5px;line-height:1.25;color:var(--emerald);word-break:keep-all;overflow-wrap:anywhere}
+.bd-stat span{display:block;margin-top:2px;font-size:10.5px;font-weight:800;color:var(--ink-3);line-height:1.3}
+.bd-og{margin-top:9px}
+.bd-og-t{font-size:11.5px;font-weight:900;color:var(--ink-2);margin:0 0 5px;line-height:1.45}
+.bd-og-t small{font-weight:700;color:var(--ink-3)}
+.bd-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bd-ochip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);padding:6px 11px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.3}
+.bd-ochip b{color:var(--emerald);font-weight:900}
+.bd-offers{display:grid;gap:6px;margin-top:8px}
+.bd-offer{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 10px;font-size:12.3px;line-height:1.5;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.bd-offer b{font-size:13.5px;font-weight:900;color:var(--emerald)}
+.bd-offer .bd-pv{font-weight:900;color:var(--rose-deep)}
+.bd-offer small{color:var(--ink-3);font-weight:700}
+.bd-calc-out{margin-top:8px;border-radius:12px;background:var(--mint);border:1.5px solid #CFE0D5;padding:10px 11px;font-size:12.6px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.bd-calc-out b{color:var(--emerald)}
+.bd-calc-out .big{font-family:var(--serif);font-size:16px;color:var(--emerald)}
+.bd-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 10px}
+@media(min-width:560px){.bd-actions{grid-template-columns:1fr 1fr}}
+.bd-bigbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--emerald);font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.3;cursor:pointer}
+.bd-bigbtn.gold{background:linear-gradient(135deg,#E2C588,#CFA866 55%,#BC9150);border-color:#A57E42;color:#2E2009;box-shadow:0 10px 22px -16px rgba(130,95,40,.9)}
+.bd-bigbtn.on{border-color:var(--rose-gold);background:var(--rose-tint);color:var(--rose-deep)}
+.bd-bigbtn:active{transform:translateY(1px)}
+.bd-ledger{border:1.5px solid var(--line);border-radius:16px;background:var(--cream);padding:11px;margin:0 0 10px}
+.bd-ld-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bd-ld-top>span{font-size:12.8px;font-weight:800;color:var(--ink-2)}
+.bd-ld-top>span b{color:var(--emerald)}
+.bd-filters{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}
+.bd-f{border:1.5px solid var(--line);border-radius:999px;background:var(--paper);min-height:44px;padding:8px 13px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;line-height:1.25;white-space:nowrap}
+.bd-f b{font-weight:900}
+.bd-f.on{background:#1B2F23;border-color:#1B2F23;color:#EBCF92}
+.bd-guide{margin-top:9px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:9px 11px;font-size:12.3px;line-height:1.6;font-weight:700;color:var(--ink-2);word-break:keep-all}
+.bd-guide b{color:var(--rose-deep)}
+.bd-search{display:flex;align-items:center;gap:8px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:0 12px;min-height:48px;font-size:14px;color:var(--ink-3);cursor:text}
+.bd-search input{flex:1 1 auto;width:auto;min-width:0;min-height:44px;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:14px;font-weight:700;color:var(--ink);box-shadow:none}
+.bd-search input:focus{outline:none;background:transparent;box-shadow:none}
+.bd-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.bd-panel{margin-top:10px;border:1.5px solid var(--rose-gold);border-radius:14px;background:var(--paper);padding:11px}
+.bd-panel-h{font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--emerald);margin:0 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.35}
+.bd-hint{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--rose-tint);border:1px dashed var(--rose-soft);font-size:12px;font-weight:800;color:var(--rose-deep);line-height:1.55;word-break:keep-all}
+.bd-hint.rec{background:var(--mint);border-color:#CFE0D5;color:var(--emerald)}
+.bd-cards{display:grid;gap:9px;grid-template-columns:1fr;margin-top:10px}
+@media(min-width:760px){.bd-cards{grid-template-columns:1fr 1fr}}
+.bd-card{border:1.5px solid var(--line);border-left:5px solid #C9A46B;border-radius:14px;background:var(--paper);padding:11px 11px 11px 13px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.bd-card-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bd-unit{font-size:16.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
+.bd-tchip{border:1px solid var(--line);border-radius:8px;background:var(--cream);padding:2px 7px;font-size:11.5px;font-weight:800;color:var(--ink-2);line-height:1.45;white-space:nowrap}
+.bd-team{border:1px solid #CFE0D5;border-radius:8px;background:var(--mint);padding:2px 7px;font-size:11.5px;font-weight:800;color:var(--emerald);line-height:1.45;white-space:nowrap}
+.bd-st{border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:900;border:1.5px solid;line-height:1.45;white-space:nowrap;background:#FBF1DE;color:#7A5A1E;border-color:#D9B676}
+.bd-st.jeong{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.bd-iconbtn{margin-left:auto;border:1px solid var(--line);background:var(--cream);border-radius:9px;min-width:40px;min-height:40px;font-size:14px;line-height:1;color:var(--ink-2);cursor:pointer;padding:0}
+.bd-date{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;background:var(--cream);padding:2px 8px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5}
+.bd-prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.8px;font-weight:800;color:var(--rose-deep);line-height:1.5;word-break:keep-all}
+.bd-ptx{word-break:keep-all;overflow-wrap:anywhere}
+.bd-floor{border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:900;border:1px solid;line-height:1.45;white-space:nowrap;background:#FBF1DE;color:#7A5A1E;border-color:#D9B676}
+.bd-floor.low{background:var(--mint);color:var(--emerald);border-color:#CFE0D5}
+.bd-floor.high{background:#1B2F23;color:#EBCF92;border-color:#1B2F23}
+.bd-prow small{font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.bd-memo{font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.5;word-break:keep-all}
+.bd-card-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bd-pbtn{border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-family:inherit;font-size:12.8px;font-weight:900;color:#33240E;background:linear-gradient(135deg,#E2C588,#CFA866 55%,#BC9150);box-shadow:0 8px 18px -12px rgba(130,95,40,.9);cursor:pointer;line-height:1.25}
+.bd-pbtn:active{transform:translateY(1px)}
+.bd-del{margin-left:auto;border:1px solid #E6C2BC;border-radius:9px;background:#fff;color:var(--danger);font-family:inherit;font-size:11.5px;font-weight:800;min-height:40px;padding:6px 10px;cursor:pointer;line-height:1.25}
+.bd-pedit{border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:420px){.bd-pedit{grid-template-columns:1fr}}
+.bd-pedit .adm-field{margin-top:0}
+.bd-pedit-btns{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.bd-pedit-btns .adm-btn{flex:1 1 96px;min-height:44px}
+.bd-ex{margin-top:10px;border:1.5px dashed var(--rose-gold);border-radius:12px;background:var(--rose-tint);padding:9px 10px}
+.bd-ex-t{margin:0 0 6px;font-size:11.5px;font-weight:900;color:var(--rose-deep);line-height:1.5;word-break:keep-all}
+.bd-ex .bd-chips{gap:5px}
+.bd-ex .bd-xchip{display:inline-block;border:1px dashed #D8B39F;border-radius:999px;background:rgba(255,253,248,.8);padding:5px 10px;font-size:11.5px;font-weight:800;color:var(--ink-2);line-height:1.3;opacity:.95}
+.bd-chips .bd-chip{display:inline-block;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 12px;font-size:13px;font-weight:800;color:var(--emerald);line-height:1.3;white-space:nowrap}
+.bd-chips .bd-chip b{font-weight:900}
+.bd-chips .bd-chip.top{background:#FBF0DB;border-color:#D5B075;color:#6B4A1A}
+.bd-chips .bd-none{font-size:12px;color:var(--ink-3);font-weight:700;line-height:1.5}
+.bd-preview{margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);padding:9px 10px;font-size:12px;line-height:1.65;max-height:260px;overflow:auto;word-break:keep-all}
+.bd-preview p{margin:0 0 4px}
+.bd-preview b{color:var(--emerald)}
+.bd-preview .ign{color:var(--ink-3);font-size:11.5px}
+.bd-rebase{margin-top:9px;border:1.5px solid var(--rose-gold);border-radius:12px;background:var(--rose-tint);padding:9px 10px;font-size:12px;font-weight:800;color:var(--rose-deep);line-height:1.55;word-break:keep-all}
+.bd-rebase .adm-savebar{margin-top:6px}
+.bd-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10110;max-width:min(92vw,480px);padding:12px 16px;border-radius:12px;background:rgba(22,48,35,.96);color:#fff;font-size:13px;font-weight:800;line-height:1.45;text-align:center;box-shadow:0 16px 34px -14px rgba(0,0,0,.55);word-break:keep-all}
+.bd-toast.err{background:#7E3026}
+.bd-toast[hidden]{display:none!important}
 .pin-ov{position:fixed;inset:0;z-index:10095;background:rgba(12,26,18,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:14px;overflow-y:auto}
 .pin-ov[hidden]{display:none!important}
 .pin-box{width:100%;max-width:340px;margin:16vh auto 0;background:var(--paper);border:2px solid var(--rose-gold);border-radius:18px;padding:16px;box-shadow:0 26px 60px rgba(0,0,0,.48)}
@@ -1676,7 +1767,7 @@ html.adm-lock,html.adm-lock body{overflow:hidden}
   <div class="adm-wrap">
     <div class="adm-top">
       <div class="adm-top-in">
-        <div class="adm-brand"><span aria-hidden="true">🌿</span><div><b id="admTitle">SOJE 관리자 모드</b><small>손영은 실장 전용 · 접수 내역 · 사이트 설정</small></div></div>
+        <div class="adm-brand"><span aria-hidden="true">🌿</span><div><b id="admTitle">SOJE 관리자 모드</b><small>손영은 실장 전용 · 접수 내역 · 전매시세판 · 사이트 설정</small></div></div>
         <div class="adm-topbtns">
           <button type="button" class="adm-btn ghost" id="admRefresh">🔄 새로고침</button>
           <button type="button" class="adm-btn ghost" id="admToPublic">👁 일반 화면으로</button>
@@ -1687,6 +1778,7 @@ html.adm-lock,html.adm-lock body{overflow:hidden}
     <div class="adm-body">
       <div class="adm-tabs" role="tablist" aria-label="관리자 모드 탭">
         <button type="button" class="adm-tab on" id="admTabBtnInbox" role="tab" aria-selected="true" aria-controls="admInbox" data-atab="inbox">📋 접수 내역 모아보기</button>
+        <button type="button" class="adm-tab" id="admTabBtnBoard" role="tab" aria-selected="false" aria-controls="admBoard" data-atab="board">📊 전매시세판</button>
         <button type="button" class="adm-tab" id="admTabBtnSite" role="tab" aria-selected="false" aria-controls="admSite" data-atab="site">⚙️ 사이트 관리</button>
       </div>
 
@@ -1770,7 +1862,140 @@ html.adm-lock,html.adm-lock body{overflow:hidden}
         </div>
 
       </section>
+
+      <!-- ── 탭 3 : 📊 전매시세판 ── -->
+      <section id="admBoard" class="adm-pane" role="tabpanel" aria-labelledby="admTabBtnBoard" hidden>
+
+        <div class="adm-box">
+          <h3 class="adm-h">📊 전매시세판 · 비공개 호가 접점 요약 <small>일반 화면 ‘매도자 호가 접수’ 연계</small></h3>
+          <div class="bd-stats" id="bdOfferStats"></div>
+          <div class="bd-og">
+            <p class="bd-og-t">🏢 동별 매도자 호가</p>
+            <div class="bd-chips" id="bdOfferDong"></div>
+          </div>
+          <div class="bd-og">
+            <p class="bd-og-t">📐 타입별 매도자 호가 <small>(계약 원장 타입 매칭)</small></p>
+            <div class="bd-chips" id="bdOfferType"></div>
+          </div>
+          <details class="adm-fold" id="bdOfferFold">
+            <summary>📨 최근 매도자 호가 목록 보기 (<span id="bdOfferCount">0</span>건)</summary>
+            <div class="bd-offers" id="bdOffers"></div>
+          </details>
+          <details class="adm-fold">
+            <summary>🧮 관리자용 빠른 접점 계산기 — 기준 분양가 · 옵션 · 희망 P · 매수 역제시가</summary>
+            <div class="adm-row adm-row3">
+              <label class="adm-field">기준 분양가 (만 원)<input id="bdCalcBase" type="text" inputmode="numeric" placeholder="예) 39,250"></label>
+              <label class="adm-field">발코니·옵션 (만 원)<input id="bdCalcOpt" type="text" inputmode="numeric" placeholder="없으면 0"></label>
+              <label class="adm-field">희망 P (만 원)<input id="bdCalcPrem" type="text" inputmode="numeric" placeholder="예) 2,000"></label>
+            </div>
+            <div class="adm-row">
+              <label class="adm-field">매도 희망가 직접 입력 (만 원 · 선택)<input id="bdCalcTotal" type="text" inputmode="numeric" placeholder="비우면 분양가+옵션+P로 자동"></label>
+              <label class="adm-field">매수 역제시가 (총액 · 만 원)<input id="bdCalcBuyer" type="text" inputmode="numeric" placeholder="예) 41,000"></label>
+            </div>
+            <div id="bdCalcOut" class="bd-calc-out" hidden></div>
+            <p class="adm-note">84㎡ 공고 최저가 39,250만 원(2026.4.24 입주자모집공고 기준)은 예시입니다. 모든 금액은 만 원 단위 직접 입력이며, 접점 확률은 두 금액의 간격만으로 계산한 참고 지표입니다.</p>
+          </details>
+        </div>
+
+        <div class="adm-box">
+          <h3 class="adm-h">🏢 동별 계약 세대 (많은 순) <small>계약 원장 기준 자동 집계</small></h3>
+          <div class="bd-chips" id="bdDongChips"></div>
+          <p class="adm-note" id="bdDongNote"></p>
+          <div class="bd-ex" id="bdRefDongWrap" hidden>
+            <p class="bd-ex-t">📎 사진 기준 예시 집계 (참고용 · 예시)</p>
+            <div class="bd-chips" id="bdRefDongChips"></div>
+            <p class="adm-note" id="bdRefNote"></p>
+          </div>
+        </div>
+
+        <div class="adm-box">
+          <h3 class="adm-h">📐 타입별 세대 <small>계약 원장 기준 자동 집계</small></h3>
+          <div class="bd-chips" id="bdTypeChips"></div>
+          <div class="bd-ex" id="bdRefTypeWrap" hidden>
+            <p class="bd-ex-t">📎 사진 기준 예시 집계 (참고용 · 예시)</p>
+            <div class="bd-chips" id="bdRefTypeChips"></div>
+          </div>
+        </div>
+
+        <div class="bd-actions">
+          <button type="button" class="bd-bigbtn gold" id="bdCopySummary">📋 요약 복사 (내부 교육용)</button>
+          <button type="button" class="bd-bigbtn" id="bdLedgerToggle" aria-expanded="false" aria-controls="bdLedger">📒 계약 원장 펼치기</button>
+        </div>
+
+        <div id="bdLedger" class="bd-ledger" hidden>
+          <div class="bd-ld-top">
+            <span id="bdLedgerSum">전체 0세대 · 희망P 매칭 0세대</span>
+            <button type="button" class="adm-btn sm danger" id="bdWipe">🗑️ 계약목록 비우기</button>
+          </div>
+          <div class="bd-rebase" id="bdRebase" hidden>
+            <span id="bdRebaseTxt"></span>
+            <div class="adm-savebar">
+              <button type="button" class="adm-btn sm dark" id="bdRebaseNew">최신 데이터 불러오기</button>
+              <button type="button" class="adm-btn sm" id="bdRebaseKeep">내 편집 유지</button>
+            </div>
+          </div>
+          <div class="bd-filters" id="bdFilters" role="group" aria-label="계약 구분 필터">
+            <button type="button" class="bd-f on" data-bfilter="all" aria-pressed="true">전체 <b data-bcnt="all">0</b></button>
+            <button type="button" class="bd-f" data-bfilter="p" aria-pressed="false">💬 희망P 제시 <b data-bcnt="p">0</b></button>
+            <button type="button" class="bd-f" data-bfilter="ga" aria-pressed="false">가계약 <b data-bcnt="ga">0</b></button>
+            <button type="button" class="bd-f" data-bfilter="jeong" aria-pressed="false">정계약 <b data-bcnt="jeong">0</b></button>
+          </div>
+          <div class="bd-guide">💬 <b>희망 P 기준</b> — 저층(1~8층) 실거주 · 중층(9~16층) 프리미엄 2,000만 원 · 고층(17~25층) 투자+실거주 · 프리미엄 3,000만 원 이상</div>
+          <label class="bd-search">🔍<input id="bdSearch" type="search" placeholder="동·호수 검색 (예 : 999-0101 · 999.010)" autocomplete="off" aria-label="동·호수 검색"></label>
+          <div class="bd-tools">
+            <button type="button" class="adm-btn dark sm" id="bdAddOpen">➕ 계약 세대 추가</button>
+            <button type="button" class="adm-btn sm" id="bdBulkOpen">📋 카톡 자료 일괄 붙여넣기</button>
+            <button type="button" class="adm-btn sm" id="bdJsonCopy">📤 JSON 복사</button>
+            <button type="button" class="adm-btn sm" id="bdRestore" hidden>↺ 기본 원장 불러오기</button>
+          </div>
+
+          <form id="bdAddForm" class="bd-panel" hidden novalidate>
+            <p class="bd-panel-h" id="bdAddTitle">➕ 계약 세대 추가</p>
+            <div class="adm-row adm-row3">
+              <label class="adm-field">동 (숫자)<input id="bdAddDong" type="text" inputmode="numeric" maxlength="4" placeholder="예) 304" autocomplete="off"></label>
+              <label class="adm-field">호수 (숫자)<input id="bdAddHo" type="text" inputmode="numeric" maxlength="4" placeholder="예) 1006" autocomplete="off"></label>
+              <label class="adm-field">타입<input id="bdAddType" type="text" list="bdTypeList" maxlength="8" placeholder="예) 84C" autocomplete="off"></label>
+            </div>
+            <datalist id="bdTypeList"><option value="84A"></option><option value="84B"></option><option value="84C"></option><option value="84D"></option><option value="84E"></option><option value="84F"></option><option value="109A"></option><option value="109B"></option><option value="135A"></option><option value="135T"></option><option value="845A"></option></datalist>
+            <p id="bdAddFloor" class="bd-hint">동·호수를 입력하면 층(저층/중층/고층)과 기본 희망 P 기준을 자동으로 알려드립니다.</p>
+            <div class="adm-row">
+              <label class="adm-field">담당 본부·팀 (선택)<input id="bdAddTeam" type="text" maxlength="20" placeholder="예) 1본부 6팀" autocomplete="off"></label>
+              <label class="adm-field">계약 구분<select id="bdAddStatus"><option value="가계약">가계약</option><option value="정계약">정계약</option></select></label>
+            </div>
+            <div class="adm-row">
+              <label class="adm-field">계약일<input id="bdAddDate" type="date"></label>
+              <label class="adm-field">희망 P (만 원 · 선택)<input id="bdAddPrem" type="text" inputmode="numeric" placeholder="예) 2000 · 음수(-300) 가능" autocomplete="off"></label>
+            </div>
+            <div class="adm-row">
+              <label class="adm-field">희망 P 메모 (선택)<input id="bdAddPmemo" type="text" maxlength="30" placeholder="예) 프리미엄 / 투자+실거주 / 실거주" autocomplete="off"></label>
+              <label class="adm-field">세대 메모 (선택)<input id="bdAddMemo" type="text" maxlength="60" placeholder="예) 로얄동 · 조망" autocomplete="off"></label>
+            </div>
+            <div class="adm-savebar">
+              <button type="button" class="adm-btn rose" id="bdAddSave">💾 원장에 저장</button>
+              <button type="button" class="adm-btn" id="bdAddCancel">취소</button>
+            </div>
+          </form>
+
+          <div id="bdBulkPanel" class="bd-panel" hidden>
+            <p class="bd-panel-h">📋 카톡 자료 일괄 붙여넣기</p>
+            <label class="adm-field">계약 공지 내용을 그대로 붙여넣으세요
+              <textarea id="bdBulkText" rows="6" placeholder="예)&#10;304-1006 84C 1본부 6팀 가계약&#10;308동 1201호 84A 정계약 12/28&#10;310동 805호 84B 2본부 1팀 가계약 2026-12-27 P 2,000"></textarea>
+            </label>
+            <div class="adm-savebar">
+              <button type="button" class="adm-btn dark" id="bdBulkParse">🔎 파싱 미리보기</button>
+              <button type="button" class="adm-btn rose" id="bdBulkApply" disabled>✅ 원장에 추가</button>
+              <button type="button" class="adm-btn" id="bdBulkCancel">닫기</button>
+            </div>
+            <div id="bdBulkPreview" class="bd-preview" hidden></div>
+            <p class="adm-note">· 줄바꿈을 그대로 두고 여러 줄을 붙여넣으세요. 한 줄에 여러 세대가 있어도 인식합니다.<br>· 동-호수(304-1006 · 304.1006 · 304동 1006호) · 타입(84C 등) · 본부·팀(1본부 6팀) · 구분(가계약/정계약) · 계약일(12/28, 2026-12-28 등, 없으면 오늘) · 희망 P(P 2,000 · 프리미엄 2,000)를 자동으로 읽습니다.<br>· 구분이 없는 줄은 가계약으로 들어갑니다. 이미 있는 동·호수는 새 내용으로 갱신됩니다.</p>
+          </div>
+
+          <div id="bdCards" class="bd-cards"></div>
+          <p id="bdEmpty" class="adm-empty sm" hidden>원장에 등록된 세대가 없습니다. [➕ 계약 세대 추가] 또는 [📋 카톡 자료 일괄 붙여넣기]로 등록해 주세요.</p>
+        </div>
+      </section>
     </div>
+    <div id="bdToast" class="bd-toast" role="status" aria-live="polite" hidden></div>
   </div>
 </div>
 
@@ -1781,6 +2006,8 @@ var SET = '설정';
 var P_KEYS = ['surveyOn','surveyTotal','surveyLeft','surveyBenefit','noticeOn','noticeText','adminPin'];
 var P_DEF = { surveyOn:'Y', surveyTotal:'30', surveyLeft:'30', surveyBenefit:'1분 설문 다이소 5,000원권 · 방문상담 10,000원권', noticeOn:'N', noticeText:'', adminPin:'7277' };
 var HEAD = ['접수ID','구분','접수일시','이름','동·호수','연락처','상세','진행상태','원본'];
+var LEDGER = '계약원장';
+var LHEAD = ['ID','동','호수','타입','본부·팀','구분','계약일','희망P(만원)','희망P메모','메모','수정일시'];
 
 function json_(o){
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -1823,6 +2050,26 @@ function toYN_(v){
   var s = String(v);
   return (v === true || s === 'true' || s === 'Y' || s === 'y' || s === '1' || s === 'ON' || s === 'on') ? 'Y' : 'N';
 }
+function readLedger_(){
+  var sh = sheet_(LEDGER, LHEAD); var vals = sh.getDataRange().getValues(); var out = [];
+  for (var i = 1; i < vals.length; i++){
+    var r = vals[i]; if (!r[0] && !r[1]) continue;
+    var prem = (r[7] === '' || r[7] === null || r[7] === undefined) ? null : Number(r[7]);
+    if (prem !== null && isNaN(prem)) prem = null;
+    out.push({ id:String(r[0] || ''), dong:String(r[1] || ''), ho:String(r[2] || ''), type:String(r[3] || ''), team:String(r[4] || ''), status:String(r[5] || '가계약'), contractDate:String(r[6] || ''), premium:prem, pmemo:String(r[8] || ''), memo:String(r[9] || '') });
+  }
+  return out;
+}
+function writeLedger_(entries){
+  var sh = sheet_(LEDGER, LHEAD);
+  sh.clear(); sh.appendRow(LHEAD);
+  var now = new Date();
+  for (var i = 0; i < entries.length; i++){
+    var e = entries[i] || {};
+    sh.appendRow([ e.id || ('L-' + (e.dong || '') + '-' + (e.ho || '')), e.dong || '', e.ho || '', e.type || '', e.team || '', e.status || '가계약', e.contractDate || '', (e.premium === null || e.premium === undefined) ? '' : e.premium, e.pmemo || '', e.memo || '', now ]);
+  }
+  return entries.length;
+}
 function doGet(e){
   var p = (e && e.parameter) || {};
   var action = p.action || 'public';
@@ -1831,6 +2078,10 @@ function doGet(e){
   if (action === 'admin'){
     if (String(p.pin || '') !== String(conf.adminPin || '7277')) return json_({ ok:false, error:'PIN이 올바르지 않습니다.' });
     return json_({ ok:true, config: conf, records: readRecords_() });
+  }
+  if (action === 'ledger'){
+    if (String(p.pin || '') !== String(conf.adminPin || '7277')) return json_({ ok:false, error:'PIN이 올바르지 않습니다.' });
+    return json_({ ok:true, entries: readLedger_() });
   }
   var pub = {};
   for (var i = 0; i < P_KEYS.length; i++){ var k = P_KEYS[i]; if (k !== 'adminPin') pub[k] = conf[k]; }
@@ -1869,6 +2120,10 @@ function doPost(e){
       }
       return json_({ ok:true, updated:n });
     }
+    if (action === 'saveLedger'){
+      var nL = writeLedger_(Array.isArray(body.entries) ? body.entries : []);
+      return json_({ ok:true, count:nL });
+    }
     return json_({ ok:false, error:'알 수 없는 action: ' + action });
   } catch (err2){
     return json_({ ok:false, error:String(err2 && err2.message || err2) });
@@ -1878,17 +2133,21 @@ function doPost(e){
 }
 </script>
 
+<!-- 전매시세판 · 계약 원장 초기 데이터 (ledger-data.json과 동일 · tools/sync_ledger.py가 갱신) -->
+<script type="application/json" id="ledgerSeed">{"version":1,"revision":"2026-12-28.1","updatedAt":"2026-12-28","note":"SOJE 전매시세판 · 계약 원장 공용 데이터. entries만 수정한 뒤 tools/sync_ledger.py를 실행 → main·gh-pages 푸시 → 미니앱 update 순서로 반영합니다. (사용 안내: tools/README-ledger.md)","reference":{"label":"사진 기준 예시 집계 (2026-12-28)","example":true,"note":"사용자가 보낸 화면 사진에서 확인된 집계입니다. 301동 칩은 사진 하단에 잘려 있어 전체 148세대 합계에 맞춰 1세대로 적었습니다.","total":148,"ga":124,"jeong":24,"matchedP":148,"dong":{"308동":20,"310동":19,"311동":18,"314동":12,"309동":11,"307동":10,"312동":10,"304동":8,"401동":8,"306동":7,"406동":5,"404동":4,"303동":3,"305동":3,"407동":3,"313동":2,"403동":2,"405동":2,"301동":1},"type":{"84A":60,"84C":37,"84D":15,"84B":8,"109B":7,"135A":7,"109A":5,"84E":4,"135T":2,"84F":2,"845A":1}},"entries":[{"id":"L-304-1006","dong":"304","ho":"1006","type":"84C","team":"1본부 6팀","status":"가계약","contractDate":"2026-12-14","premium":2000,"pmemo":"프리미엄","memo":""},{"id":"L-304-1306","dong":"304","ho":"1306","type":"84C","team":"1본부 2팀","status":"가계약","contractDate":"2026-11-28","premium":2000,"pmemo":"프리미엄","memo":""},{"id":"L-304-2203","dong":"304","ho":"2203","type":"84A","team":"2본부 3팀","status":"가계약","contractDate":"2026-12-10","premium":3000,"pmemo":"투자+실거주","memo":""}]}</script>
+
 <script>
 /* ══════════════════════════════════════════════════════════════
    🌿 SOJE 관리자 모드 (상단 ‘🌿 SOJE’ 로고 또는 푸터 ‘분양상담 손영은 실장’을 1.5초 이내 3번 연속 터치)
    - 기본 PIN 7277 · ‘사이트 관리’에서 변경 저장 (localStorage + Apps Script 설정 동기화)
-   - 저장소: soje.cfg.v1(사이트 설정) · soje.admin.pin · soje.inbox.v1(접수) · soje.status.v1
-   - Apps Script 웹앱 URL 설정 시: 접수 JSON POST 자동 저장 · 접수/설정 GET 동기화
+   - 저장소: soje.cfg.v1(사이트 설정) · soje.admin.pin · soje.inbox.v1(접수) · soje.status.v1 · soje.ledger.v1(계약 원장)
+   - Apps Script 웹앱 URL 설정 시: 접수 JSON POST 자동 저장 · 접수/설정/계약원장 GET 동기화
+   - 탭 3 ‘📊 전매시세판’: 비공개 호가 접점 요약 · 동별/타입별 집계 · 요약 복사 · 계약 원장(추가/수정/삭제/카톡 일괄 파싱)
    ══════════════════════════════════════════════════════════════ */
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var K = { cfg: "soje.cfg.v1", pin: "soje.admin.pin", inbox: "soje.inbox.v1", status: "soje.status.v1", sess: "soje.adm.sess" };
+  var K = { cfg: "soje.cfg.v1", pin: "soje.admin.pin", inbox: "soje.inbox.v1", status: "soje.status.v1", sess: "soje.adm.sess", ledger: "soje.ledger.v1" };
   var DEF_CFG = {
     appsUrl: "",
     surveyOn: true,
@@ -2411,7 +2670,7 @@ function doPost(e){
     document.documentElement.classList.add("adm-lock");
     showTab("inbox");
     fillSiteForm(); renderInbox();
-    if (cfg.appsUrl) fetchRemote(function(){ renderInbox(); });
+    if (cfg.appsUrl) fetchRemote(function(){ renderInbox(); fetchRemoteLedger(function(){ if (!$("admBoard").hidden) renderBoard(); }); });
     try { adminOv.scrollTop = 0; } catch(e){}
   }
   function closeAdmin(toLogout){
@@ -2427,7 +2686,9 @@ function doPost(e){
     }
     $("admInbox").hidden = name !== "inbox";
     $("admSite").hidden = name !== "site";
+    $("admBoard").hidden = name !== "board";
     if (name === "site") fillSiteForm();
+    if (name === "board") renderBoard();
   }
   function bindTriple(el){
     if (!el) return;
@@ -2457,8 +2718,9 @@ function doPost(e){
   $("admToPublic").addEventListener("click", function(){ closeAdmin(false); });
   $("admLogout").addEventListener("click", function(){ closeAdmin(true); });
   $("admRefresh").addEventListener("click", function(){
-    if (cfg.appsUrl){ fetchRemote(function(){ renderInbox(); exMsg("🔄 새로고침했습니다. (구글 시트에서 다시 불러옴)"); }); }
-    else { renderInbox(); exMsg("🔄 새로고침했습니다. (웹앱 URL 미설정 — 이 기기 기록)"); }
+    refreshSeedFromFile();
+    if (cfg.appsUrl){ fetchRemote(function(){ renderInbox(); fetchRemoteLedger(function(){ renderBoard(); exMsg("🔄 새로고침했습니다. (구글 시트에서 다시 불러옴)"); }); }); }
+    else { renderInbox(); renderBoard(); exMsg("🔄 새로고침했습니다. (웹앱 URL 미설정 — 이 기기 기록)"); }
   });
 
   /* 탭 */
@@ -2515,6 +2777,740 @@ function doPost(e){
     window.sojeCopy(code, function(ok){ siteMsg(ok ? "✅ Apps Script 코드를 복사했습니다. 구글 시트의 Apps Script 편집기에 붙여넣으세요." : "복사가 막혔으면 코드 영역을 길게 눌러 직접 복사해 주세요.", !ok, "admCodeMsg"); });
   });
 
+  /* ══════════ 📊 전매시세판 · 계약 원장 (탭 3) ══════════ */
+  var ledgerSeed = loadLedgerSeed();
+  var remoteLedger = null;
+  var bdState = { filter: "all", q: "", open: false, editId: null, openP: null, preview: null, armedWipe: false, armedDel: null, addPEdited: false };
+  var bdToastTimer = null, bdWipeTimer = null, bdDelTimer = null;
+
+  function loadLedgerSeed(){
+    var el = $("ledgerSeed");
+    if (el){
+      try { var o = JSON.parse(el.textContent || "{}"); if (o && Array.isArray(o.entries)) return o; } catch(e){}
+    }
+    return { version: 1, revision: "", entries: [], reference: null };
+  }
+  function pad2(n, w){ var s = String(n); while (s.length < w) s = "0" + s; return s; }
+  function kstToday(){
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + "-" + pad2(k.getUTCMonth() + 1, 2) + "-" + pad2(k.getUTCDate(), 2);
+  }
+  function kstStamp(){
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + "." + pad2(k.getUTCMonth() + 1, 2) + "." + pad2(k.getUTCDate(), 2) + " " + pad2(k.getUTCHours(), 2) + ":" + pad2(k.getUTCMinutes(), 2);
+  }
+  function guessYearDate(mo, d){
+    if (!(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return "";
+    var today = kstToday(), y = numOr(today.slice(0, 4), 2026);
+    var iso = y + "-" + pad2(mo, 2) + "-" + pad2(d, 2);
+    var t = new Date(today + "T00:00:00+09:00").getTime();
+    var x = new Date(iso + "T00:00:00+09:00").getTime();
+    if (!isNaN(x) && x < t - 60 * 86400000) iso = (y + 1) + "-" + pad2(mo, 2) + "-" + pad2(d, 2);
+    return iso;
+  }
+  function normDateStr(s){
+    s = String(s || "").trim();
+    if (!s) return "";
+    var m = s.match(/(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/);
+    if (m) return m[1] + "-" + pad2(numOr(m[2], 1), 2) + "-" + pad2(numOr(m[3], 1), 2);
+    m = s.match(/(?:^|[^0-9])(\d{1,2})\s*[-./]\s*(\d{1,2})(?![0-9])/);
+    if (m) return guessYearDate(numOr(m[1], 0), numOr(m[2], 0));
+    m = s.match(/(?:^|[^0-9])(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if (m) return guessYearDate(numOr(m[1], 0), numOr(m[2], 0));
+    return "";
+  }
+  function normDong(d){ return String(d == null ? "" : d).replace(/[^0-9]/g, ""); }
+  function normHo(h){ var s = String(h == null ? "" : h).replace(/[^0-9]/g, ""); if (!s) return ""; return s.length < 4 ? ("0000" + s).slice(-4) : s; }
+  function normType(t){ return String(t == null ? "" : t).toUpperCase().replace(/㎡|평|타입|형/g, "").replace(/\s+/g, ""); }
+  function parseSignedVal(v){
+    if (v === null || v === undefined) return null;
+    var s = String(v).replace(/\s/g, "").replace(/−/g, "-").replace(/,/g, "");
+    if (!s) return null;
+    var neg = s.charAt(0) === "-";
+    var d = s.replace(/[^0-9]/g, "");
+    if (!d) return null;
+    var n = parseInt(d, 10);
+    if (isNaN(n)) return null;
+    return neg ? -n : n;
+  }
+  function normEntry(e){
+    e = e || {};
+    var dong = normDong(e.dong), ho = normHo(e.ho);
+    return {
+      id: String(e.id || ("L-" + dong + "-" + ho)),
+      dong: dong, ho: ho, type: normType(e.type),
+      team: String(e.team || "").trim(),
+      status: /정/.test(String(e.status || "")) ? "정계약" : "가계약",
+      contractDate: normDateStr(e.contractDate) || kstToday(),
+      premium: parseSignedVal(e.premium),
+      pmemo: String(e.pmemo || "").trim(), memo: String(e.memo || "").trim()
+    };
+  }
+  function seedEntries(){ return (ledgerSeed.entries || []).map(normEntry); }
+  function seedRevision(){ return String(ledgerSeed.revision || ledgerSeed.updatedAt || ""); }
+  function localLedgerDoc(){
+    var o = jget(K.ledger, null);
+    if (!o || !Array.isArray(o.entries)) return null;
+    return { base: String(o.base || ""), entries: o.entries.map(normEntry) };
+  }
+  function activeLedger(){
+    var loc = localLedgerDoc();
+    if (loc) return loc.entries;
+    if (remoteLedger) return remoteLedger.map(normEntry);
+    return seedEntries();
+  }
+  function saveLedgerLocal(entries){
+    remoteLedger = entries;
+    jset(K.ledger, { v: 1, base: seedRevision(), entries: entries });
+    if (cfg.appsUrl) remotePost({ action: "saveLedger", pin: getPin(), entries: entries }, function(){});
+  }
+  function fetchRemoteLedger(cb){
+    if (!cfg.appsUrl){ remoteLedger = null; if (cb) cb(); return; }
+    remoteGet("ledger", getPin(), function(o){
+      if (o && o.ok && Array.isArray(o.entries) && o.entries.length) remoteLedger = o.entries.map(normEntry);
+      if (cb) cb();
+    });
+  }
+  function refreshSeedFromFile(){
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      fetch("ledger-data.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function(r){ return r.ok ? r.text() : ""; })
+        .then(function(t){
+          if (!t) return;
+          var o = JSON.parse(t);
+          if (o && Array.isArray(o.entries)){ ledgerSeed = o; if ($("adminOv") && !$("adminOv").hidden) renderBoard(); }
+        })
+        .catch(function(){});
+    } catch(e){}
+  }
+
+  /* ── 층 · 희망 P 기준 ── */
+  function floorOf(ho){ var h = String(ho || "").replace(/\D/g, ""); if (h.length < 3) return 0; var f = parseInt(h.slice(0, h.length - 2), 10); return isNaN(f) ? 0 : f; }
+  function bandOf(floor){
+    if (!floor || floor < 1) return null;
+    if (floor <= 8) return { key: "low", label: "저층", recPrem: 0, recMemo: "실거주", recText: "실거주 · 프리미엄 없음" };
+    if (floor <= 16) return { key: "mid", label: "중층", recPrem: 2000, recMemo: "프리미엄", recText: "프리미엄 2,000만 원" };
+    return { key: "high", label: "고층", recPrem: 3000, recMemo: "투자+실거주", recText: "투자+실거주 · 프리미엄 3,000만 원 이상" };
+  }
+  function unitKey(e){ return e.dong + e.ho; }
+  function unitLabel(e){ return (e.dong || "?") + "-" + (e.ho || "????"); }
+  function fmtNum(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function fmtSigned(n){ return (n > 0 ? "+" : n < 0 ? "−" : "") + fmtNum(Math.abs(n)); }
+  function fmtManWon(n){
+    if (n == null) return "–";
+    var sg = n < 0 ? "−" : ""; n = Math.abs(Math.round(n));
+    var eok = Math.floor(n / 10000), man = n % 10000;
+    if (eok > 0 && man > 0) return sg + eok.toLocaleString("ko-KR") + "억 " + man.toLocaleString("ko-KR") + "만 원";
+    if (eok > 0) return sg + eok.toLocaleString("ko-KR") + "억 원";
+    return sg + man.toLocaleString("ko-KR") + "만 원";
+  }
+  function premLine(e){
+    var parts = [];
+    if (e.pmemo && e.pmemo !== "프리미엄") parts.push(e.pmemo);
+    if (e.premium != null){
+      if (e.premium === 0) parts.push("프리미엄 없음");
+      else parts.push("프리미엄 " + (e.premium < 0 ? "−" : "") + fmtNum(Math.abs(e.premium)) + "만 원");
+    } else if (e.pmemo === "프리미엄") parts.push("프리미엄");
+    return parts.join(" · ");
+  }
+  function hasP(e){ return e.premium != null || !!e.pmemo; }
+  function matchedP(e){ return e.premium != null; }
+  function countBy(list, keyFn){
+    var m = {}, order = [];
+    list.forEach(function(e){ var k = keyFn(e); if (!k) return; if (m[k] == null){ m[k] = 0; order.push(k); } m[k]++; });
+    return order.map(function(k){ return { key: k, count: m[k] }; }).sort(function(a, b){
+      if (b.count !== a.count) return b.count - a.count;
+      return String(a.key).localeCompare(String(b.key), "ko", { numeric: true });
+    });
+  }
+  function dongListOf(list){ return countBy(list, function(e){ return e.dong ? (e.dong + "동") : ""; }); }
+  function typeListOf(list){ return countBy(list, function(e){ return e.type || "타입 미입력"; }); }
+
+  /* ── 카톡 계약 공지 파서 ── */
+  function findUnits(text){
+    var re = /(\d{2,4})\s*동\s*(\d{2,4})\s*호?|(\d{3})[ \t]*[-.][ \t]*(\d{3,4})|(\d{3})[ \t]+(\d{3,4})/g;
+    var out = [], m;
+    while ((m = re.exec(text))){
+      var before = m.index > 0 ? text.charAt(m.index - 1) : "";
+      var after = text.charAt(m.index + m[0].length);
+      var dong = m[1] != null ? m[1] : (m[3] != null ? m[3] : m[5]);
+      var ho = m[1] != null ? m[2] : (m[3] != null ? m[4] : m[6]);
+      if (/[0-9,]/.test(before) || /[0-9]/.test(after) || dong.charAt(0) === "0"){ re.lastIndex = m.index + 1; continue; }
+      out.push({ start: m.index, end: m.index + m[0].length, dong: dong, ho: normHo(ho), raw: m[0] });
+    }
+    return out;
+  }
+  function parseOneContract(seg){
+    var us = findUnits(seg); if (!us.length) return null;
+    var u = us[0];
+    var rest = seg.slice(u.end).replace(/㎡/g, "");
+    var g = { type: false, team: false, status: false, date: false, prem: false };
+    var type = "", team = "", status = "가계약", date = "", prem = null, memo = "";
+    var tm = rest.match(/(?:^|[^0-9A-Za-z])((?:845|84|109|135)\s*[A-Za-z]\d?)(?![0-9A-Za-z])/);
+    if (tm){ type = normType(tm[1]); g.type = true; rest = rest.replace(tm[0], " "); }
+    var bm = rest.match(/(\d{1,2})\s*본부\s*(\d{1,2})\s*팀/);
+    if (bm){ team = bm[1] + "본부 " + bm[2] + "팀"; g.team = true; rest = rest.replace(bm[0], " "); }
+    else {
+      bm = rest.match(/([가-힣A-Za-z0-9]{1,3})\s*본부\s*([가-힣A-Za-z0-9]{1,3})\s*팀/);
+      if (bm){ team = bm[1] + "본부 " + bm[2] + "팀"; g.team = true; rest = rest.replace(bm[0], " "); }
+      else {
+        bm = rest.match(/(\d{1,2})\s*본부/);
+        if (bm){ team = bm[1] + "본부"; g.team = true; rest = rest.replace(bm[0], " "); }
+        else {
+          bm = rest.match(/(\d{1,2})\s*팀/);
+          if (bm){ team = bm[1] + "팀"; g.team = true; rest = rest.replace(bm[0], " "); }
+        }
+      }
+    }
+    if (/정\s*계약|본\s*계약/.test(rest)){ status = "정계약"; g.status = true; rest = rest.replace(/(정|본)\s*계약/g, " "); }
+    else if (/가\s*계약/.test(rest)){ status = "가계약"; g.status = true; rest = rest.replace(/가\s*계약/g, " "); }
+    var dm = rest.match(/(20\d{2})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/);
+    if (dm){ date = dm[1] + "-" + pad2(numOr(dm[2], 1), 2) + "-" + pad2(numOr(dm[3], 1), 2); g.date = true; rest = rest.replace(dm[0], " "); }
+    if (!date){
+      dm = rest.match(/(?:^|[^0-9])(\d{1,2})\s*[-./]\s*(\d{1,2})(?![0-9])/);
+      if (dm){ date = guessYearDate(numOr(dm[1], 0), numOr(dm[2], 0)); if (date){ g.date = true; rest = rest.replace(dm[0], " "); } }
+    }
+    if (!date){
+      dm = rest.match(/(?:^|[^0-9])(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+      if (dm){ date = guessYearDate(numOr(dm[1], 0), numOr(dm[2], 0)); if (date){ g.date = true; rest = rest.replace(dm[0], " "); } }
+    }
+    var pm = rest.match(/(?:^|[^A-Za-z])(?:희망\s*)?P\s*[:：]?\s*([+\-−]?\s*\d[\d,]*)\s*만?/i);
+    if (!pm) pm = rest.match(/프리미엄\s*(?:\([Pp]\)|P)?\s*[:：]?\s*([+\-−]?\s*\d[\d,]*)\s*만?/);
+    if (pm){
+      var pv = parseSignedVal(pm[1]);
+      if (pv != null){ prem = pv; g.prem = true; rest = rest.replace(pm[0], " "); }
+    }
+    var mm = rest.match(/메모\s*[:：]\s*([^\n]+)/);
+    if (mm){ memo = mm[1].trim().slice(0, 60); rest = rest.replace(mm[0], " "); }
+    return { dong: u.dong, ho: u.ho, type: type, team: team, status: status, contractDate: date || kstToday(),
+      premium: prem, pmemo: "", memo: memo, _given: g };
+  }
+  function parseContractText(text){
+    text = String(text || "").replace(/\r/g, "");
+    var units = findUnits(text), rows = [], ignored = [];
+    if (!units.length){
+      ignored = text.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+      return { rows: [], ignored: ignored, totalUnits: 0 };
+    }
+    var pre = text.slice(0, units[0].start).trim();
+    if (pre) ignored = ignored.concat(pre.split("\n").map(function(s){ return s.trim(); }).filter(Boolean));
+    for (var i = 0; i < units.length; i++){
+      var from = units[i].start, to = (i + 1 < units.length) ? units[i + 1].start : text.length;
+      var seg = text.slice(from, to).trim();
+      var row = parseOneContract(seg);
+      if (row) rows.push(row); else ignored.push(seg.slice(0, 80));
+    }
+    return { rows: rows, ignored: ignored, totalUnits: units.length };
+  }
+
+  /* ── 렌더링 ── */
+  function bdToast(text, isErr){
+    var t = $("bdToast"); if (!t) return;
+    t.hidden = false; t.textContent = text || ""; t.className = "bd-toast" + (isErr ? " err" : "");
+    if (bdToastTimer) clearTimeout(bdToastTimer);
+    bdToastTimer = setTimeout(function(){ t.hidden = true; }, 3200);
+  }
+  function cardBdHtml(e){
+    var fl = floorOf(e.ho), bd = bandOf(fl);
+    var stCls = e.status === "정계약" ? " jeong" : "";
+    var team = e.team ? '<span class="bd-team">🏢 ' + esc(e.team) + '</span>' : "";
+    var type = e.type ? '<span class="bd-tchip">' + esc(e.type) + '</span>' : '<span class="bd-tchip">타입 미입력</span>';
+    var floorChip = bd ? '<span class="bd-floor ' + bd.key + '">' + bd.label + '</span>' : '<span class="bd-floor">층 ?</span>';
+    var pl = premLine(e), pTxt;
+    if (pl) pTxt = '<span class="bd-ptx">💬 희망 P ' + esc(pl) + '</span>';
+    else if (bd) pTxt = '<span class="bd-ptx">💬 희망 P 미입력</span> <small>추천: ' + esc(bd.recText) + '</small>';
+    else pTxt = '<span class="bd-ptx">💬 희망 P 미입력</span>';
+    var memo = e.memo ? '<div class="bd-memo">📝 ' + esc(e.memo) + '</div>' : '';
+    var pedit = '';
+    if (bdState.openP === e.id){
+      pedit = '<div class="bd-pedit">' +
+        '<label class="adm-field">희망 P (만 원 · 음수 가능)<input type="text" inputmode="numeric" data-pfield="prem" value="' + esc(e.premium != null ? String(e.premium) : "") + '" placeholder="예) 2000"></label>' +
+        '<label class="adm-field">희망 P 메모<input type="text" maxlength="30" data-pfield="pmemo" value="' + esc(e.pmemo || "") + '" placeholder="예) 프리미엄 / 투자+실거주 / 실거주"></label>' +
+        '<div class="bd-pedit-btns">' +
+          (bd ? '<button type="button" class="adm-btn sm" data-act="p-rec">층 기준 추천 적용</button>' : '') +
+          '<button type="button" class="adm-btn rose sm" data-act="p-save">💾 희망 P 저장</button>' +
+          '<button type="button" class="adm-btn sm" data-act="p-cancel">닫기</button>' +
+        '</div>' +
+      '</div>';
+    }
+    return '<article class="bd-card" data-id="' + esc(e.id) + '">' +
+      '<div class="bd-card-top"><b class="bd-unit">' + esc(unitLabel(e)) + '</b>' + type + team + '<span class="bd-st' + stCls + '">' + esc(e.status) + '</span>' +
+        '<button type="button" class="bd-iconbtn" data-act="edit" aria-label="' + esc(unitLabel(e)) + ' 세대 정보 수정">✏️</button></div>' +
+      '<div class="bd-date">📅 ' + esc(e.contractDate) + '</div>' +
+      '<div class="bd-prow">' + floorChip + pTxt + '</div>' +
+      memo +
+      '<div class="bd-card-btns"><button type="button" class="bd-pbtn" data-act="p">+ 희망 P 입력</button>' +
+        '<button type="button" class="bd-del" data-act="del">' + (bdState.armedDel === e.id ? "한 번 더 누르면 삭제" : "🗑 삭제") + '</button></div>' +
+      pedit +
+      '</article>';
+  }
+  function renderBoard(){
+    if (!$("admBoard") || !$("bdDongChips")) return;
+    var entries = activeLedger();
+    var dongs = dongListOf(entries), types = typeListOf(entries);
+    $("bdDongChips").innerHTML = dongs.length ? dongs.map(function(x, i){
+      return '<span class="bd-chip' + (i === 0 ? " top" : "") + '">' + esc(x.key) + ' <b>' + x.count + '</b>세대</span>';
+    }).join("") : '<span class="bd-none">원장에 등록된 세대가 없습니다.</span>';
+    $("bdTypeChips").innerHTML = types.length ? types.map(function(x, i){
+      return '<span class="bd-chip' + (i === 0 ? " top" : "") + '">' + esc(x.key) + ' <b>' + x.count + '</b>세대</span>';
+    }).join("") : '<span class="bd-none">원장에 등록된 세대가 없습니다.</span>';
+    $("bdDongNote").textContent = entries.length ? ("계약 원장 " + entries.length + "세대 기준 자동 집계 · 동별 많은 순") : "계약 원장이 비어 있습니다. 아래 [📒 계약 원장 펼치기]에서 세대를 추가해 주세요.";
+
+    var ref = ledgerSeed.reference;
+    var showRef = !!(ref && ref.dong && entries.length < (numOr(ref.total, 0) || 0));
+    $("bdRefDongWrap").hidden = !showRef;
+    $("bdRefTypeWrap").hidden = !showRef;
+    if (showRef){
+      var rd = Object.keys(ref.dong).map(function(k){ return { key: k, count: numOr(ref.dong[k], 0) }; }).sort(function(a, b){ return b.count - a.count || a.key.localeCompare(b.key, "ko", { numeric: true }); });
+      var rt = Object.keys(ref.type || {}).map(function(k){ return { key: k, count: numOr(ref.type[k], 0) }; }).sort(function(a, b){ return b.count - a.count || a.key.localeCompare(b.key, "ko", { numeric: true }); });
+      $("bdRefDongChips").innerHTML = rd.map(function(x){ return '<span class="bd-xchip">' + esc(x.key) + ' ' + x.count + '세대</span>'; }).join("");
+      $("bdRefTypeChips").innerHTML = rt.map(function(x){ return '<span class="bd-xchip">' + esc(x.key) + ' ' + x.count + '세대</span>'; }).join("");
+      var lbl = "📎 사진 기준 예시 집계 (참고용 · 예시" + (ref.total ? " · 전체 " + ref.total + "세대" : "") + (ref.ga != null ? " · 가계약 " + ref.ga + " · 정계약 " + ref.jeong : "") + (ref.matchedP != null ? " · 희망P 매칭 " + ref.matchedP : "") + ")";
+      Array.prototype.forEach.call(document.querySelectorAll("#bdRefDongWrap .bd-ex-t, #bdRefTypeWrap .bd-ex-t"), function(p){ p.textContent = lbl; });
+      $("bdRefNote").textContent = (ref.note || "") + (entries.length ? " — 계약 원장에 세대를 더 등록하면 원장 기준으로 바뀝니다." : "");
+    }
+
+    var loc = localLedgerDoc();
+    var rebase = !!(loc && seedRevision() && loc.base && loc.base !== seedRevision());
+    $("bdRebase").hidden = !rebase;
+    if (rebase) $("bdRebaseTxt").textContent = "📦 새 원장 데이터가 배포되었습니다(기준 " + seedRevision() + "). 지금은 이 기기의 편집 내용(" + entries.length + "세대)을 표시 중입니다.";
+    var withP = entries.filter(matchedP).length;
+    var ga = entries.filter(function(e){ return e.status === "가계약"; }).length;
+    var jeong = entries.length - ga;
+    $("bdLedgerSum").innerHTML = "전체 <b>" + entries.length + "</b>세대 · 희망P 매칭 <b>" + withP + "</b>세대";
+    $("bdRestore").hidden = !(loc && loc.entries.length === 0);
+
+    var fCounts = { all: entries.length, p: entries.filter(hasP).length, ga: ga, jeong: jeong };
+    Array.prototype.forEach.call(document.querySelectorAll("#bdFilters .bd-f"), function(b){
+      var f = b.getAttribute("data-bfilter"), on = f === bdState.filter;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      var c = b.querySelector("[data-bcnt]"); if (c) c.textContent = fCounts[f] != null ? fCounts[f] : 0;
+    });
+
+    var q = bdState.q.trim(), qd = q.replace(/\D/g, ""), ql = q.toLowerCase();
+    var list = entries.filter(function(e){
+      if (bdState.filter === "p" && !hasP(e)) return false;
+      if (bdState.filter === "ga" && e.status !== "가계약") return false;
+      if (bdState.filter === "jeong" && e.status !== "정계약") return false;
+      if (q){
+        if (qd){ if (unitKey(e).indexOf(qd) < 0) return false; }
+        else {
+          var hay = (e.type + " " + e.team + " " + e.memo + " " + e.pmemo).toLowerCase();
+          if (hay.indexOf(ql) < 0) return false;
+        }
+      }
+      return true;
+    }).sort(function(a, b){
+      var da = numOr(a.dong, 0) - numOr(b.dong, 0); if (da) return da;
+      return numOr(a.ho, 0) - numOr(b.ho, 0);
+    });
+    $("bdCards").innerHTML = list.map(cardBdHtml).join("");
+    $("bdEmpty").hidden = list.length > 0;
+    if (!list.length){
+      $("bdEmpty").textContent = entries.length ? "검색·필터 조건에 맞는 세대가 없습니다." : "원장에 등록된 세대가 없습니다. [➕ 계약 세대 추가] 또는 [📋 카톡 자료 일괄 붙여넣기]로 등록해 주세요.";
+    }
+    renderOfferSummary();
+    updateAddFloorHint();
+    updateCalc();
+  }
+
+  /* ── 비공개 호가 접점 요약 ── */
+  function parseUnitFromText(txt){
+    txt = String(txt || "");
+    var m = txt.match(/(\d{2,4})\s*동\s*(\d{2,4})\s*호?/);
+    if (m) return { dong: m[1], ho: normHo(m[2]) };
+    m = txt.match(/(?:^|[^0-9])(\d{3})\s*[-.]\s*(\d{3,4})(?![0-9])/);
+    if (m && m[1].charAt(0) !== "0") return { dong: m[1], ho: normHo(m[2]) };
+    m = txt.match(/(?:^|[^0-9])(\d{3})\s+(\d{3,4})(?![0-9])/);
+    if (m && m[1].charAt(0) !== "0") return { dong: m[1], ho: normHo(m[2]) };
+    return null;
+  }
+  function parseOffer(r){
+    var u = parseUnitFromText(r.unit || "");
+    var prem = null;
+    var mm = String(r.detailText || "").match(/희망\s*프리미엄\s*\(P\)\s*:\s*([+\-−]?[\d,]+)\s*만/);
+    if (mm) prem = parseSignedVal(mm[1]);
+    return { r: r, dong: u ? u.dong : "", ho: u ? u.ho : "", prem: prem };
+  }
+  function renderOfferSummary(){
+    if (!$("bdOfferStats")) return;
+    var all = mergedRecords().filter(function(r){ return r.kind === "seller"; });
+    var offers = all.map(parseOffer).sort(function(a, b){ return (new Date(b.r.createdAt || 0).getTime() || 0) - (new Date(a.r.createdAt || 0).getTime() || 0); });
+    var withPrem = offers.filter(function(o){ return o.prem != null; });
+    var avg = withPrem.length ? Math.round(withPrem.reduce(function(s, o){ return s + o.prem; }, 0) / withPrem.length) : null;
+    $("bdOfferStats").innerHTML =
+      '<div class="bd-stat"><b>' + offers.length + '건</b><span>매도자 호가 접수</span></div>' +
+      '<div class="bd-stat"><b>' + (avg == null ? "–" : fmtSigned(avg) + "만") + '</b><span>평균 희망 P</span></div>' +
+      '<div class="bd-stat"><b>' + (offers.length ? fmtWhen(offers[0].r.createdAt).slice(5) : "–") + '</b><span>최근 접수</span></div>';
+    var dmap = {}, dorder = [];
+    offers.forEach(function(o){
+      var k = o.dong ? (o.dong + "동") : "동 미상";
+      if (!dmap[k]){ dmap[k] = { n: 0, sum: 0, c: 0 }; dorder.push(k); }
+      dmap[k].n++; if (o.prem != null){ dmap[k].sum += o.prem; dmap[k].c++; }
+    });
+    var dkeys = dorder.sort(function(a, b){ return dmap[b].n - dmap[a].n; });
+    $("bdOfferDong").innerHTML = dkeys.length ? dkeys.map(function(k){
+      var x = dmap[k];
+      return '<span class="bd-ochip">' + esc(k) + ' <b>' + x.n + '건</b>' + (x.c ? ' · 평균 <b>' + fmtSigned(Math.round(x.sum / x.c)) + '만</b>' : '') + '</span>';
+    }).join("") : '<span class="bd-none">아직 접수된 매도자 호가가 없습니다.</span>';
+    var ledgerByKey = {}; activeLedger().forEach(function(e){ ledgerByKey[unitKey(e)] = e; });
+    var tmap = {}, torder = [];
+    offers.forEach(function(o){
+      var le = o.dong ? ledgerByKey[o.dong + o.ho] : null;
+      var k = (le && le.type) ? le.type : "타입 미상";
+      if (!tmap[k]){ tmap[k] = { n: 0, sum: 0, c: 0 }; torder.push(k); }
+      tmap[k].n++; if (o.prem != null){ tmap[k].sum += o.prem; tmap[k].c++; }
+    });
+    var tkeys = torder.sort(function(a, b){ return tmap[b].n - tmap[a].n; });
+    $("bdOfferType").innerHTML = tkeys.length ? tkeys.map(function(k){
+      var x = tmap[k];
+      return '<span class="bd-ochip">' + esc(k) + ' <b>' + x.n + '건</b>' + (x.c ? ' · 평균 <b>' + fmtSigned(Math.round(x.sum / x.c)) + '만</b>' : '') + '</span>';
+    }).join("") : '<span class="bd-none">아직 접수된 매도자 호가가 없습니다.</span>';
+    $("bdOfferCount").textContent = offers.length;
+    $("bdOffers").innerHTML = offers.length ? offers.slice(0, 12).map(function(o){
+      var le = o.dong ? ledgerByKey[o.dong + o.ho] : null;
+      return '<div class="bd-offer"><b>' + esc(o.r.unit || "(동·호수 없음)") + '</b>' +
+        (le && le.type ? '<span class="bd-tchip">' + esc(le.type) + '</span>' : '') +
+        '<span class="bd-pv">희망 P ' + (o.prem == null ? "미입력" : fmtSigned(o.prem) + "만 원") + '</span>' +
+        '<small>' + esc(fmtWhen(o.r.createdAt)) + (o.r.phone ? ' · ' + esc(o.r.phone) : '') + '</small></div>';
+    }).join("") : '<p class="adm-note">일반 화면 《2027.5.15 전매 시세 참고 · 희망가 접점 찾기》에서 매도자 호가가 접수되면 여기에 모입니다.</p>';
+  }
+
+  /* ── 접점 계산기 ── */
+  function calcNum(v){ return parseSignedVal(v); }
+  function probOfPct(g){
+    if (g <= 2) return 92 - (g / 2) * 12;
+    if (g <= 5) return 79 - ((g - 2) / 3) * 27;
+    if (g <= 9) return 51 - ((g - 5) / 4) * 23;
+    return 27 - Math.min(1, (g - 9) / 11) * 17;
+  }
+  function updateCalc(){
+    var out = $("bdCalcOut"); if (!out) return;
+    var base = calcNum($("bdCalcBase").value), opt = calcNum($("bdCalcOpt").value) || 0, prem = calcNum($("bdCalcPrem").value);
+    var totalIn = calcNum($("bdCalcTotal").value), buyer = calcNum($("bdCalcBuyer").value);
+    var cost = base != null ? base + opt : null;
+    var seller = totalIn != null ? totalIn : ((cost != null && prem != null) ? cost + prem : null);
+    if (seller == null && buyer == null){ out.hidden = true; return; }
+    out.hidden = false;
+    var L = [];
+    if (cost != null) L.push("기준 분양가+옵션 <b>" + fmtManWon(cost) + "</b>" + (prem != null ? " + 희망 P <b>" + fmtSigned(prem) + "만 원</b>" : ""));
+    L.push("매도 희망가 <span class='big'><b>" + (seller != null ? fmtManWon(seller) : "미입력") + "</b></span>");
+    if (seller != null && buyer != null){
+      var gap = seller - buyer, gapPct = Math.abs(gap) / seller * 100;
+      var pr = Math.max(0, Math.min(100, Math.round(probOfPct(gapPct))));
+      L.push("매수 역제시가 <b>" + fmtManWon(buyer) + "</b> · 차액 <b>" + (gap > 0 ? "+" : gap < 0 ? "−" : "") + fmtNum(Math.abs(gap)) + "만 원</b>" + (gap === 0 ? " (일치)" : " (희망가 대비 " + (buyer - seller >= 0 ? "+" : "−") + Math.abs((buyer - seller) / seller * 100).toFixed(1) + "%)"));
+      L.push("접점 참고 확률 <b>" + pr + "%</b> · 차액 비율 " + gapPct.toFixed(1) + "%");
+      L.push("보수 <b>" + fmtNum(Math.round(buyer + gap * 0.3)) + "만</b> · 중립 <b>" + fmtNum(Math.round(buyer + gap * 0.5)) + "만</b> · 적극 <b>" + fmtNum(Math.round(buyer + gap * 0.7)) + "만</b>");
+    } else if (seller != null){
+      L.push("매수 역제시가를 입력하면 차액 · 접점 참고 확률 · 보수/중립/적극 접점을 계산합니다.");
+    }
+    out.innerHTML = L.join("<br>");
+  }
+
+  /* ── 요약 텍스트 ── */
+  function buildSummaryText(){
+    var entries = activeLedger();
+    var useRef = false, dongs, types, total, withP, ga, jeong;
+    if (!entries.length && ledgerSeed.reference && ledgerSeed.reference.dong){
+      useRef = true; var ref = ledgerSeed.reference;
+      dongs = Object.keys(ref.dong).map(function(k){ return { key: k, count: numOr(ref.dong[k], 0) }; }).sort(function(a, b){ return b.count - a.count || a.key.localeCompare(b.key, "ko", { numeric: true }); });
+      types = Object.keys(ref.type || {}).map(function(k){ return { key: k, count: numOr(ref.type[k], 0) }; }).sort(function(a, b){ return b.count - a.count || a.key.localeCompare(b.key, "ko", { numeric: true }); });
+      total = numOr(ref.total, 0); withP = numOr(ref.matchedP, numOr(ref.total, 0)); ga = numOr(ref.ga, 0); jeong = numOr(ref.jeong, total - ga);
+    } else {
+      dongs = dongListOf(entries); types = typeListOf(entries);
+      total = entries.length; withP = entries.filter(matchedP).length;
+      ga = entries.filter(function(e){ return e.status === "가계약"; }).length; jeong = total - ga;
+    }
+    var L = [];
+    L.push("[SOJE 전매시세판 요약 · 내부 교육용] " + kstStamp() + (useRef ? " · 사진 기준 예시 집계" : ""));
+    L.push("총 " + total + "세대 · 희망P 매칭 " + withP + "세대 · 가계약 " + ga + " · 정계약 " + jeong);
+    L.push("");
+    L.push("🏢 동별 계약 세대 (많은 순)");
+    L.push(dongs.length ? dongs.map(function(x){ return x.key + " " + x.count + "세대"; }).join(" · ") : "없음");
+    L.push("");
+    L.push("📐 타입별 세대");
+    L.push(types.length ? types.map(function(x){ return x.key + " " + x.count + "세대"; }).join(" · ") : "없음");
+    if (!useRef){
+      var ps = entries.filter(function(e){ return e.premium != null; }).map(function(e){ return e.premium; });
+      if (ps.length){
+        var avg = Math.round(ps.reduce(function(s, n){ return s + n; }, 0) / ps.length);
+        L.push("");
+        L.push("💬 희망 P — 평균 " + fmtSigned(avg) + "만 원 · 최고 " + fmtSigned(Math.max.apply(null, ps)) + "만 원 · 최저 " + fmtSigned(Math.min.apply(null, ps)) + "만 원");
+      }
+    }
+    L.push("");
+    L.push("※ 내부 교육용 참고 자료 · SOJE");
+    return L.join("\n");
+  }
+
+  /* ── 원장 조작 ── */
+  function setAddForm(entry){
+    bdState.editId = entry ? entry.id : null;
+    $("bdAddTitle").textContent = entry ? ("✏️ " + unitLabel(entry) + " 세대 정보 수정") : "➕ 계약 세대 추가";
+    $("bdAddDong").value = entry ? entry.dong : "";
+    $("bdAddHo").value = entry ? entry.ho : "";
+    $("bdAddType").value = entry ? entry.type : "";
+    $("bdAddTeam").value = entry ? entry.team : "";
+    $("bdAddStatus").value = entry && entry.status === "정계약" ? "정계약" : "가계약";
+    $("bdAddDate").value = entry ? entry.contractDate : kstToday();
+    $("bdAddPrem").value = entry && entry.premium != null ? String(entry.premium) : "";
+    $("bdAddPmemo").value = entry ? entry.pmemo : "";
+    $("bdAddMemo").value = entry ? entry.memo : "";
+    bdState.addPEdited = !!entry;
+    updateAddFloorHint();
+  }
+  function updateAddFloorHint(){
+    var h = $("bdAddFloor"); if (!h || !$("bdAddDong")) return;
+    var dong = normDong($("bdAddDong").value), ho = normHo($("bdAddHo").value);
+    var f = floorOf(ho), bd = bandOf(f);
+    if (!dong || !ho || !bd){
+      h.className = "bd-hint";
+      h.textContent = "동·호수를 입력하면 층(저층/중층/고층)과 기본 희망 P 기준을 자동으로 알려드립니다.";
+      return;
+    }
+    h.className = "bd-hint rec";
+    h.textContent = "🏢 " + dong + "동 " + ho + "호 · " + f + "층 → " + bd.label + " · 기본 희망 P: " + bd.recText + (bdState.editId ? "" : " (자동 입력 · 바꿀 수 있습니다)");
+    if (!bdState.editId && !bdState.addPEdited){
+      $("bdAddPrem").value = String(bd.recPrem);
+      $("bdAddPmemo").value = bd.recMemo;
+    }
+  }
+  function addSave(){
+    var dong = normDong($("bdAddDong").value);
+    var hoRaw = String($("bdAddHo").value || "").replace(/[^0-9]/g, "");
+    if (dong.length < 2 || dong.length > 4){ bdToast("동을 숫자로 입력해 주세요. 예) 304", true); try { $("bdAddDong").focus(); } catch(e){} return; }
+    if (hoRaw.length < 3 || hoRaw.length > 4){ bdToast("호수를 숫자 3~4자리로 입력해 주세요. 예) 1006 · 0101", true); try { $("bdAddHo").focus(); } catch(e){} return; }
+    var ho = normHo(hoRaw), fl = floorOf(ho);
+    if (fl < 1){ bdToast("호수를 4자리로 입력해 주세요. 예) 0101 · 1006", true); try { $("bdAddHo").focus(); } catch(e){} return; }
+    var entries = activeLedger().slice();
+    var wasEdit = !!bdState.editId, idx = -1;
+    if (wasEdit){
+      for (var i = 0; i < entries.length; i++){ if (entries[i].id === bdState.editId){ idx = i; break; } }
+      if (idx < 0){ wasEdit = false; }
+    }
+    if (!wasEdit){
+      for (var j = 0; j < entries.length; j++){ if (unitKey(entries[j]) === dong + ho){ bdToast("이미 원장에 있는 세대입니다: " + dong + "-" + ho + " — 카드의 ✏️로 수정해 주세요.", true); return; } }
+    }
+    var band = bandOf(fl);
+    var prem = parseSignedVal($("bdAddPrem").value);
+    var pmemo = String($("bdAddPmemo").value || "").trim();
+    if (prem === null && !pmemo && band){ prem = band.recPrem; pmemo = band.recMemo; }
+    var ne = normEntry({
+      id: wasEdit ? bdState.editId : ("L-" + dong + "-" + ho),
+      dong: dong, ho: ho, type: $("bdAddType").value, team: $("bdAddTeam").value,
+      status: $("bdAddStatus").value, contractDate: $("bdAddDate").value || kstToday(),
+      premium: prem, pmemo: pmemo, memo: $("bdAddMemo").value
+    });
+    if (wasEdit) entries[idx] = ne; else entries.push(ne);
+    saveLedgerLocal(entries);
+    $("bdAddForm").hidden = true;
+    bdState.editId = null; bdState.addPEdited = false;
+    bdState.openP = null;
+    renderBoard();
+    bdToast(wasEdit ? ("✅ " + unitLabel(ne) + " 세대 정보를 수정했습니다.") : ("✅ 원장에 추가했습니다: " + unitLabel(ne) + " (" + ne.status + ")"));
+  }
+  function pSave(article){
+    var id = article.getAttribute("data-id");
+    var entries = activeLedger().slice(), idx = -1;
+    for (var i = 0; i < entries.length; i++) if (entries[i].id === id) idx = i;
+    if (idx < 0) return;
+    var premIn = article.querySelector("[data-pfield='prem']");
+    var memoIn = article.querySelector("[data-pfield='pmemo']");
+    var e = entries[idx];
+    e.premium = parseSignedVal(premIn ? premIn.value : "");
+    e.pmemo = String(memoIn ? memoIn.value : "").trim();
+    saveLedgerLocal(entries);
+    bdState.openP = null;
+    renderBoard();
+    bdToast("✅ " + unitLabel(e) + " 희망 P를 저장했습니다.");
+  }
+  function pApplyRec(article){
+    var id = article.getAttribute("data-id");
+    var list = activeLedger(), e = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) e = list[i];
+    if (!e) return;
+    var b = bandOf(floorOf(e.ho)); if (!b) return;
+    var premIn = article.querySelector("[data-pfield='prem']");
+    var memoIn = article.querySelector("[data-pfield='pmemo']");
+    if (premIn) premIn.value = String(b.recPrem);
+    if (memoIn) memoIn.value = b.recMemo;
+  }
+  function bulkParse(){
+    var txt = String($("bdBulkText").value || "");
+    if (!txt.trim()){ bdToast("붙여넣은 내용이 없습니다.", true); return; }
+    var res = parseContractText(txt);
+    bdState.preview = res;
+    var box = $("bdBulkPreview"); box.hidden = false;
+    var rows = res.rows, html = "";
+    if (rows.length){
+      html += "<p><b>인식된 세대 " + rows.length + "건</b> — 아직 원장에 추가되지 않았습니다. 내용을 확인하고 [✅ 원장에 추가]를 누르세요.</p>";
+      html += rows.map(function(r){
+        var fl = floorOf(r.ho), bd = bandOf(fl);
+        var parts = [unitLabel(r), r.type || "타입?", r.team || "본부·팀?", r.status, r.contractDate];
+        if (r.premium != null) parts.push("P " + fmtSigned(r.premium) + "만");
+        return '<p>· ' + esc(parts.join(" · ")) + (bd ? ' <span class="ign">[' + bd.label + ']</span>' : '') + '</p>';
+      }).join("");
+    } else {
+      html += "<p><b>인식된 세대가 없습니다.</b> 동·호수 형식(304-1006 · 304.1006 · 304동 1006호)이 있는지 확인해 주세요.</p>";
+    }
+    if (res.ignored.length){
+      html += '<p class="ign">무시된 줄 ' + res.ignored.length + '개: ' + esc(res.ignored.slice(0, 4).join(" / ")).slice(0, 240) + (res.ignored.length > 4 ? " …" : "") + '</p>';
+    }
+    box.innerHTML = html;
+    $("bdBulkApply").disabled = rows.length === 0;
+  }
+  function bulkApply(){
+    var res = bdState.preview;
+    if (!res || !res.rows.length){ bdToast("먼저 [🔎 파싱 미리보기]를 눌러 주세요.", true); return; }
+    var entries = activeLedger().slice(), idx = {}, added = 0, updated = 0;
+    entries.forEach(function(e, i){ idx[unitKey(e)] = i; });
+    res.rows.forEach(function(r){
+      var key = r.dong + r.ho;
+      if (idx[key] != null){
+        var old = entries[idx[key]], g = r._given;
+        if (g.type) old.type = r.type;
+        if (g.team) old.team = r.team;
+        if (g.status) old.status = r.status;
+        if (g.date) old.contractDate = r.contractDate;
+        if (g.prem) old.premium = r.premium;
+        if (r.memo) old.memo = r.memo;
+        updated++;
+      } else {
+        var ne = normEntry(r);
+        ne.id = "L-" + ne.dong + "-" + ne.ho;
+        entries.push(ne); idx[key] = entries.length - 1; added++;
+      }
+    });
+    saveLedgerLocal(entries);
+    bdState.preview = null;
+    $("bdBulkPreview").hidden = true; $("bdBulkApply").disabled = true; $("bdBulkText").value = "";
+    $("bdBulkPanel").hidden = true;
+    renderBoard();
+    bdToast("✅ 원장에 반영했습니다 · 신규 " + added + "세대 · 갱신 " + updated + "세대");
+  }
+
+  function bindBoard(){
+    if (!$("admBoard")) return;
+    $("bdCopySummary").addEventListener("click", function(){
+      var text = buildSummaryText();
+      window.sojeCopy(text, function(ok){
+        bdToast(ok ? "✅ 요약을 복사했습니다. (내부 교육용)" : "복사가 막혔으면 잠시 후 다시 눌러 주세요.", !ok);
+      });
+    });
+    $("bdLedgerToggle").addEventListener("click", function(){
+      bdState.open = !bdState.open;
+      $("bdLedger").hidden = !bdState.open;
+      this.setAttribute("aria-expanded", bdState.open ? "true" : "false");
+      this.classList.toggle("on", bdState.open);
+      this.textContent = bdState.open ? "📒 계약 원장 접기" : "📒 계약 원장 펼치기";
+      if (bdState.open) renderBoard();
+    });
+    $("bdFilters").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-bfilter]"); if (!b) return;
+      bdState.filter = b.getAttribute("data-bfilter"); renderBoard();
+    });
+    $("bdSearch").addEventListener("input", function(){ bdState.q = this.value || ""; renderBoard(); });
+    $("bdAddOpen").addEventListener("click", function(){
+      $("bdBulkPanel").hidden = true;
+      $("bdAddForm").hidden = false;
+      setAddForm(null);
+      try { $("bdAddForm").scrollIntoView({ behavior: "smooth", block: "nearest" }); $("bdAddDong").focus(); } catch(e){}
+    });
+    $("bdAddCancel").addEventListener("click", function(){ $("bdAddForm").hidden = true; bdState.editId = null; });
+    $("bdAddSave").addEventListener("click", addSave);
+    ["bdAddDong", "bdAddHo"].forEach(function(id){ $(id).addEventListener("input", updateAddFloorHint); });
+    ["bdAddPrem", "bdAddPmemo"].forEach(function(id){ $(id).addEventListener("input", function(){ bdState.addPEdited = true; }); });
+    $("bdAddForm").addEventListener("submit", function(e){ e.preventDefault(); addSave(); });
+    $("bdBulkOpen").addEventListener("click", function(){
+      $("bdAddForm").hidden = true;
+      $("bdBulkPanel").hidden = false;
+      $("bdBulkPreview").hidden = true; $("bdBulkApply").disabled = true; bdState.preview = null;
+      try { $("bdBulkPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }); $("bdBulkText").focus(); } catch(e){}
+    });
+    $("bdBulkCancel").addEventListener("click", function(){ $("bdBulkPanel").hidden = true; $("bdBulkPreview").hidden = true; $("bdBulkApply").disabled = true; bdState.preview = null; });
+    $("bdBulkParse").addEventListener("click", bulkParse);
+    $("bdBulkApply").addEventListener("click", bulkApply);
+    $("bdJsonCopy").addEventListener("click", function(){
+      var doc = { revision: seedRevision(), updatedAt: kstToday(), entries: activeLedger() };
+      window.sojeCopy(JSON.stringify(doc, null, 2), function(ok){
+        bdToast(ok ? "📤 현재 원장 JSON을 복사했습니다. ledger-data.json의 entries에 붙여넣으세요." : "복사가 막혔습니다.", !ok);
+      });
+    });
+    $("bdRestore").addEventListener("click", function(){
+      try { localStorage.removeItem(K.ledger); } catch(e){}
+      remoteLedger = null; bdState.openP = null;
+      renderBoard();
+      bdToast("↺ 기본 원장(" + seedEntries().length + "세대)을 불러왔습니다.");
+    });
+    $("bdRebaseNew").addEventListener("click", function(){
+      try { localStorage.removeItem(K.ledger); } catch(e){}
+      remoteLedger = null; renderBoard();
+      bdToast("최신 배포 데이터(" + seedEntries().length + "세대)를 불러왔습니다.");
+    });
+    $("bdRebaseKeep").addEventListener("click", function(){
+      var loc = localLedgerDoc(); if (!loc) return;
+      jset(K.ledger, { v: 1, base: seedRevision(), entries: loc.entries });
+      renderBoard();
+      bdToast("이 기기의 편집 내용을 유지합니다.");
+    });
+    $("bdWipe").addEventListener("click", function(){
+      var btn = this;
+      if (!bdState.armedWipe){
+        bdState.armedWipe = true; btn.textContent = "⚠️ 한 번 더 누르면 전체 삭제";
+        if (bdWipeTimer) clearTimeout(bdWipeTimer);
+        bdWipeTimer = setTimeout(function(){ bdState.armedWipe = false; try { btn.textContent = "🗑️ 계약목록 비우기"; } catch(e){} }, 3500);
+        return;
+      }
+      bdState.armedWipe = false; if (bdWipeTimer) clearTimeout(bdWipeTimer);
+      btn.textContent = "🗑️ 계약목록 비우기";
+      saveLedgerLocal([]);
+      bdState.openP = null;
+      renderBoard();
+      bdToast("🗑️ 계약목록을 비웠습니다. [↺ 기본 원장 불러오기]로 되돌릴 수 있습니다.");
+    });
+    $("bdCards").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-act]"); if (!b) return;
+      var art = b.closest(".bd-card"); if (!art) return;
+      var id = art.getAttribute("data-id");
+      var act = b.getAttribute("data-act");
+      if (act === "p"){
+        bdState.openP = (bdState.openP === id) ? null : id;
+        renderBoard();
+        if (bdState.openP){ try { var pel = document.querySelector(".bd-pedit [data-pfield='prem']"); if (pel) pel.focus(); } catch(err){} }
+      } else if (act === "p-cancel"){
+        bdState.openP = null; renderBoard();
+      } else if (act === "p-save"){
+        pSave(art);
+      } else if (act === "p-rec"){
+        pApplyRec(art);
+      } else if (act === "edit"){
+        var list = activeLedger(), ent = null;
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) ent = list[i];
+        if (!ent) return;
+        $("bdBulkPanel").hidden = true;
+        $("bdAddForm").hidden = false;
+        setAddForm(ent);
+        try { $("bdAddForm").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(err){}
+      } else if (act === "del"){
+        if (bdState.armedDel !== id){
+          bdState.armedDel = id; b.textContent = "한 번 더 누르면 삭제";
+          if (bdDelTimer) clearTimeout(bdDelTimer);
+          bdDelTimer = setTimeout(function(){ bdState.armedDel = null; renderBoard(); }, 3500);
+          return;
+        }
+        bdState.armedDel = null; if (bdDelTimer) clearTimeout(bdDelTimer);
+        saveLedgerLocal(activeLedger().filter(function(x){ return x.id !== id; }));
+        if (bdState.openP === id) bdState.openP = null;
+        renderBoard();
+        bdToast("🗑 원장에서 삭제했습니다.");
+      }
+    });
+    ["bdCalcBase", "bdCalcOpt", "bdCalcPrem", "bdCalcTotal", "bdCalcBuyer"].forEach(function(id){
+      var el = $(id); if (el) el.addEventListener("input", updateCalc);
+    });
+  }
+
   /* 공개 API (설문·방문예약·매도자 호가 폼에서 호출) */
   window.SOJE_ADMIN = {
     addRecord: addRecord,
@@ -2528,9 +3524,12 @@ function doPost(e){
     getConfig: function(){ return cfg; }
   };
 
+  bindBoard();
+
   /* 페이지 로드 시: 로컬 설정 반영 → Apps Script URL 있으면 공개 설정 자동 반영 */
   applyPublicConfig();
   loadPublicSettings();
+  refreshSeedFromFile();
 })();
 </script>
 
