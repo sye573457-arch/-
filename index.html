@@ -1993,6 +1993,12 @@ html.adm-lock,html.adm-lock body{overflow:hidden}
           <div id="bdCards" class="bd-cards"></div>
           <p id="bdEmpty" class="adm-empty sm" hidden>원장에 등록된 세대가 없습니다. [➕ 계약 세대 추가] 또는 [📋 카톡 자료 일괄 붙여넣기]로 등록해 주세요.</p>
         </div>
+
+        <div id="bdCopyBox" class="bd-panel" hidden>
+          <p class="bd-panel-h">📋 복사할 내용 — 길게 눌러 전체 선택 후 복사</p>
+          <textarea id="bdCopyText" rows="8" readonly aria-label="복사할 내용"></textarea>
+          <div class="adm-savebar"><button type="button" class="adm-btn" id="bdCopyClose">닫기</button></div>
+        </div>
       </section>
     </div>
     <div id="bdToast" class="bd-toast" role="status" aria-live="polite" hidden></div>
@@ -3011,6 +3017,13 @@ function doPost(e){
     if (bdToastTimer) clearTimeout(bdToastTimer);
     bdToastTimer = setTimeout(function(){ t.hidden = true; }, 3200);
   }
+  function bdShowCopyBox(text){
+    var box = $("bdCopyBox"), tx = $("bdCopyText");
+    if (!box || !tx) return;
+    box.hidden = false; tx.value = text || "";
+    try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); tx.focus(); tx.select(); } catch(e){}
+    bdToast("복사가 막혀 내용을 아래에 띄웠습니다. 길게 눌러 복사해 주세요.", true);
+  }
   function cardBdHtml(e){
     var fl = floorOf(e.ho), bd = bandOf(fl);
     var stCls = e.status === "정계약" ? " jeong" : "";
@@ -3395,7 +3408,8 @@ function doPost(e){
     $("bdCopySummary").addEventListener("click", function(){
       var text = buildSummaryText();
       window.sojeCopy(text, function(ok){
-        bdToast(ok ? "✅ 요약을 복사했습니다. (내부 교육용)" : "복사가 막혔으면 잠시 후 다시 눌러 주세요.", !ok);
+        if (ok) bdToast("✅ 요약을 복사했습니다. (내부 교육용)");
+        else bdShowCopyBox(text);
       });
     });
     $("bdLedgerToggle").addEventListener("click", function(){
@@ -3433,10 +3447,13 @@ function doPost(e){
     $("bdBulkApply").addEventListener("click", bulkApply);
     $("bdJsonCopy").addEventListener("click", function(){
       var doc = { revision: seedRevision(), updatedAt: kstToday(), entries: activeLedger() };
-      window.sojeCopy(JSON.stringify(doc, null, 2), function(ok){
-        bdToast(ok ? "📤 현재 원장 JSON을 복사했습니다. ledger-data.json의 entries에 붙여넣으세요." : "복사가 막혔습니다.", !ok);
+      var text = JSON.stringify(doc, null, 2);
+      window.sojeCopy(text, function(ok){
+        if (ok) bdToast("📤 현재 원장 JSON을 복사했습니다. ledger-data.json의 entries에 붙여넣으세요.");
+        else bdShowCopyBox(text);
       });
     });
+    $("bdCopyClose").addEventListener("click", function(){ $("bdCopyBox").hidden = true; });
     $("bdRestore").addEventListener("click", function(){
       try { localStorage.removeItem(K.ledger); } catch(e){}
       remoteLedger = null; bdState.openP = null;
