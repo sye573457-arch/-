@@ -601,10 +601,10 @@ html.modal-lock, html.modal-lock body{overflow:hidden}
 
 /* 브리핑북 모달 */
 .br-video{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#14261B;border:1px solid var(--line)}
-.br-video video{display:block;width:100%;max-height:440px;background:#14261B;aspect-ratio:16/9;object-fit:contain}
+.br-video video{display:block;width:100%;height:100%;background:#14261B;aspect-ratio:9/16;object-fit:contain}
 /* 🛡️ 미디어 보호 — 영상·이미지 선택/길게 누르기/드래그 방지 (입력칸·복사 기능은 그대로 허용) */
 .hero-media img,.story-grid img,.gift-photo img,.br-video video,.br-video img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
-.br-video-stage{position:relative;overflow:hidden;background:#14261B}
+.br-video-stage{position:relative;overflow:hidden;background:#14261B;margin:0 auto;width:100%;max-width:calc(76vh * 9 / 16);max-width:calc(76dvh * 9 / 16);aspect-ratio:9/16;max-height:76vh;max-height:76dvh}
 .br-wm{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none}
 .br-wm span{position:absolute;left:8px;top:7px;white-space:nowrap;font-family:var(--sans);font-size:clamp(8px,2.3vw,10px);font-weight:700;letter-spacing:.02em;line-height:1;color:#fff;opacity:.22;text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none}
 .br-vcap{margin:0;padding:8px 12px;font-size:11.8px;color:var(--ink-2);background:var(--paper)}
